@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Olympiad Quiz — 5 Packages | 25 Questions | 30 Minutes</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (with graceful system fallbacks for offline use) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            baby: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              300: '#89CFF0',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+              800: '#075985',
+              900: '#0C4A6E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .timer-urgent {
+      animation: pulse-fast 1s ease-in-out infinite;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F0F9FF; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #89CFF0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
+
+    /* Clean, neutral print stylesheet (NO letterhead, NO signature lines) */
+    @media print {
+      @page {
+        size: portrait;
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #home-screen,
+      #quiz-screen,
+      #mobile-drawer,
+      #confirm-modal,
+      .no-print {
+        display: none !important;
+      }
+      #results-screen {
+        display: block !important;
+      }
+      .print-header {
+        background: #E0F2FE !important;
+        color: #0C4A6E !important;
+        border: 1.5px solid #89CFF0 !important;
+        border-radius: 12px !important;
+        padding: 16px 20px !important;
+        margin-bottom: 16px !important;
+      }
+      .print-stat-card {
+        background: #F0F9FF !important;
+        border: 1px solid #BAE6FD !important;
+        color: #0C4A6E !important;
+      }
+      .review-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-baby-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== HOME / PACKAGE SELECTION SCREEN ==================== -->
+  <div id="home-screen" class="flex-1 flex flex-col fade-in">
+    <header class="bg-gradient-to-br from-baby-700 via-baby-600 to-sky-500 text-white shadow-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-semibold uppercase tracking-wider mb-4">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Secondary School English Olympiad
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              English Olympiad Quiz
+            </h1>
+            <p class="mt-2 text-sky-100 text-base sm:text-lg font-medium">
+              5 Complete Packages &nbsp;&bull;&nbsp; 25 Questions Each &nbsp;&bull;&nbsp; 30 Minutes Timer
+            </p>
+          </div>
+
+          <!-- Optional Student Info Card -->
+          <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-4 sm:p-5 w-full lg:w-96">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="student-name-input" class="block text-[11px] font-bold uppercase tracking-wider text-sky-100 mb-1.5">
+                  Student Name (Optional)
+                </label>
+                <input
+                  id="student-name-input"
+                  type="text"
+                  placeholder="Enter your name..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-baby-300"
+                />
+              </div>
+              <div>
+                <label for="student-class-input" class="block text-[11px] font-bold uppercase tracking-wider text-sky-100 mb-1.5">
+                  Class (Optional)
+                </label>
+                <input
+                  id="student-class-input"
+                  type="text"
+                  placeholder="e.g., Grade 8A"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-baby-300"
+                />
+              </div>
+            </div>
+            <p class="mt-2.5 text-xs text-sky-100/90">
+              Displayed on your results summary and printed PDF report.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full flex-1">
+      <!-- Instructions -->
+      <div class="bg-white border border-baby-200 rounded-2xl p-5 sm:p-6 shadow-sm mb-8 flex flex-col sm:flex-row items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-baby-100 text-baby-700 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-slate-900 text-base sm:text-lg">Instructions</h2>
+          <p class="text-slate-600 text-sm sm:text-[15px] mt-1 leading-relaxed">
+            <strong>Choose the one best answer (A–D).</strong> Read every option carefully because distractors are intentionally similar. You have <strong>30 minutes</strong> for <strong>25 questions</strong>. Shortcuts:
+            <kbd class="px-1.5 py-0.5 bg-baby-50 border border-baby-200 rounded text-xs font-mono text-baby-800">A</kbd>–<kbd class="px-1.5 py-0.5 bg-baby-50 border border-baby-200 rounded text-xs font-mono text-baby-800">D</kbd> answer,
+            <kbd class="px-1.5 py-0.5 bg-baby-50 border border-baby-200 rounded text-xs font-mono text-baby-800">←</kbd> <kbd class="px-1.5 py-0.5 bg-baby-50 border border-baby-200 rounded text-xs font-mono text-baby-800">→</kbd> navigate,
+            <kbd class="px-1.5 py-0.5 bg-baby-50 border border-baby-200 rounded text-xs font-mono text-baby-800">F</kbd> flag.
+          </p>
+        </div>
+      </div>
+
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="font-display text-xl font-bold text-slate-900">Select a Quiz Package</h2>
+        <span class="text-xs font-semibold text-baby-700 bg-baby-100 border border-baby-200 px-3 py-1 rounded-full">
+          5 Packages &bull; 125 Questions Total
+        </span>
+      </div>
+
+      <div id="package-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </main>
+
+    <footer class="py-5 text-center text-xs text-slate-500 border-t border-baby-200 bg-white">
+      English Olympiad Quiz &bull; 5 Packages (125 Questions) &bull; Offline-Ready Single File
+    </footer>
+  </div>
+
+  <!-- ==================== QUIZ INTERFACE SCREEN ==================== -->
+  <div id="quiz-screen" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-baby-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            id="btn-exit-quiz"
+            class="p-2 rounded-xl text-slate-500 hover:text-baby-700 hover:bg-baby-100 transition shrink-0"
+            title="Back to Package Selection"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h2 id="quiz-package-title" class="font-display font-bold text-slate-900 text-sm sm:text-base truncate">
+              Package Title
+            </h2>
+            <p id="quiz-progress-text" class="text-xs text-slate-500 font-medium">
+              Question 1 of 25
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div
+            id="timer-box"
+            class="flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-xl bg-baby-700 text-white font-mono font-bold text-sm sm:text-base transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">30:00</span>
+          </div>
+
+          <button
+            id="btn-toggle-drawer"
+            class="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-baby-100 text-baby-800 hover:bg-baby-200 text-xs font-semibold transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span class="hidden sm:inline">Questions</span>
+          </button>
+        </div>
+      </div>
+      <div class="w-full h-1.5 bg-baby-100">
+        <div id="quiz-progress-bar" class="h-full bg-baby-500 transition-all duration-300" style="width: 4%"></div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col lg:flex-row gap-6">
+      <main class="flex-1 min-w-0 flex flex-col">
+        <div id="question-container" class="bg-white rounded-2xl border border-baby-200 shadow-sm p-5 sm:p-8 flex-1 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-full bg-baby-700 text-white text-xs font-bold tracking-wide">
+                QUESTION 1
+              </span>
+              <span id="q-category-badge" class="px-3 py-1 rounded-full bg-baby-100 text-baby-800 border border-baby-200 text-xs font-semibold">
+                Category
+              </span>
+            </div>
+            <button
+              id="btn-flag-question"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 text-xs font-semibold transition"
+            >
+              <svg id="flag-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+              </svg>
+              <span id="flag-text">Flag for Review (F)</span>
+            </button>
+          </div>
+
+          <div id="passage-box" class="hidden mb-6 rounded-xl bg-baby-50 border border-baby-200 p-4 sm:p-5 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+            <div id="passage-label" class="text-xs font-bold uppercase tracking-wider text-baby-700 mb-2">
+              Reading Passage
+            </div>
+            <div id="passage-content" class="whitespace-pre-line"></div>
+          </div>
+
+          <h3 id="question-text" class="text-slate-900 font-semibold text-base sm:text-lg leading-relaxed mb-6 whitespace-pre-line">
+            Loading...
+          </h3>
+
+          <div id="options-list" class="space-y-3"></div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="btn-prev"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-baby-200 text-slate-700 hover:bg-baby-50 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Previous
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              id="btn-next"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-baby-600 text-white hover:bg-baby-700 text-sm font-semibold shadow-sm transition"
+            >
+              Next
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button
+              id="btn-submit-quiz"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm font-semibold shadow-sm transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Submit Quiz
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Desktop Navigator Sidebar -->
+      <aside class="hidden lg:flex flex-col w-72 shrink-0">
+        <div class="bg-white rounded-2xl border border-baby-200 shadow-sm p-5 sticky top-24">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-slate-900 text-sm">Question Navigator</h3>
+            <span id="nav-answered-count" class="text-xs font-bold text-baby-800 bg-baby-100 px-2.5 py-0.5 rounded-full">0/25</span>
+          </div>
+          <div id="desktop-nav-grid" class="grid grid-cols-5 gap-2 mb-5"></div>
+          <div class="border-t border-slate-100 pt-4 grid grid-cols-2 gap-2.5 text-xs text-slate-600">
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-baby-600 inline-block"></span> Current</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Answered</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Flagged</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</div>
+          </div>
+          <button
+            id="btn-sidebar-submit"
+            class="mt-5 w-full py-2.5 rounded-xl bg-baby-700 text-white hover:bg-baby-800 text-sm font-semibold transition"
+          >
+            Finish &amp; Submit
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white shadow-2xl p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-slate-900 text-base">Question Navigator</h3>
+        <button id="btn-close-drawer" class="p-2 rounded-xl hover:bg-baby-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-nav-grid" class="grid grid-cols-5 gap-2.5 mb-5 overflow-y-auto"></div>
+      <div class="border-t border-slate-100 pt-4 grid grid-cols-2 gap-2.5 text-xs text-slate-600 mt-auto">
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-baby-600"></span> Current</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span> Answered</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400"></span> Flagged</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300"></span> Unanswered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl border border-baby-200 shadow-2xl max-w-md w-full p-6 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-baby-100 text-baby-700 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 id="modal-title" class="font-display font-bold text-slate-900 text-xl">Submit Quiz?</h3>
+      <p id="modal-message" class="mt-2 text-slate-600 text-sm leading-relaxed"></p>
+      <div id="modal-stats" class="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5">
+          <div id="modal-stat-answered" class="font-display font-bold text-emerald-700 text-lg">0</div>
+          <div class="text-[11px] font-medium text-emerald-600">Answered</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          <div id="modal-stat-unanswered" class="font-display font-bold text-slate-700 text-lg">25</div>
+          <div class="text-[11px] font-medium text-slate-500">Unanswered</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5">
+          <div id="modal-stat-flagged" class="font-display font-bold text-amber-700 text-lg">0</div>
+          <div class="text-[11px] font-medium text-amber-600">Flagged</div>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+          Cancel
+        </button>
+        <button id="modal-confirm" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm font-semibold transition">
+          Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESULTS & REVIEW SCREEN ==================== -->
+  <div id="results-screen" class="hidden flex-1 flex flex-col fade-in">
+    <header class="bg-gradient-to-br from-baby-700 via-baby-600 to-sky-500 text-white py-9 print-header">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div>
+            <span id="result-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 border border-white/40 text-white text-xs font-bold uppercase tracking-wider mb-3">
+              Gold Medalist
+            </span>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold">Quiz Results Report</h1>
+            <p id="result-subtitle" class="mt-1.5 text-sky-100 text-sm sm:text-base font-medium">
+              Student: Participant &bull; Package 1
+            </p>
+            <p id="result-date" class="mt-1 text-sky-100/90 text-xs sm:text-sm"></p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 no-print">
+            <button
+              id="btn-print"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-baby-800 hover:bg-baby-50 text-sm font-bold shadow transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Print / Save PDF
+            </button>
+            <button
+              id="btn-retake"
+              class="px-4 py-2.5 rounded-xl bg-white/20 border border-white/35 text-white hover:bg-white/30 text-sm font-bold transition"
+            >
+              Retake
+            </button>
+            <button
+              id="btn-home"
+              class="px-4 py-2.5 rounded-xl bg-baby-900/30 border border-white/25 text-white hover:bg-baby-900/45 text-sm font-bold transition"
+            >
+              Home
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="print-stat-card bg-white/15 backdrop-blur border border-white/25 rounded-2xl p-3.5">
+            <div class="text-xs opacity-90 font-medium">Score</div>
+            <div id="res-score" class="font-display text-2xl font-extrabold mt-0.5">0/25</div>
+          </div>
+          <div class="print-stat-card bg-white/15 backdrop-blur border border-white/25 rounded-2xl p-3.5">
+            <div class="text-xs opacity-90 font-medium">Percentage</div>
+            <div id="res-percent" class="font-display text-2xl font-extrabold mt-0.5">0%</div>
+          </div>
+          <div class="print-stat-card bg-white/15 backdrop-blur border border-white/25 rounded-2xl p-3.5">
+            <div class="text-xs opacity-90 font-medium">Time Used</div>
+            <div id="res-time" class="font-display text-2xl font-extrabold mt-0.5">00:00</div>
+          </div>
+          <div class="print-stat-card bg-emerald-500/25 border border-emerald-200/40 rounded-2xl p-3.5">
+            <div class="text-xs opacity-95 font-medium">Correct</div>
+            <div id="res-correct" class="font-display text-2xl font-extrabold mt-0.5">0</div>
+          </div>
+          <div class="print-stat-card bg-rose-500/25 border border-rose-200/40 rounded-2xl p-3.5">
+            <div class="text-xs opacity-95 font-medium">Incorrect</div>
+            <div id="res-incorrect" class="font-display text-2xl font-extrabold mt-0.5">0</div>
+          </div>
+          <div class="print-stat-card bg-slate-500/25 border border-slate-200/40 rounded-2xl p-3.5">
+            <div class="text-xs opacity-95 font-medium">Unanswered</div>
+            <div id="res-unanswered" class="font-display text-2xl font-extrabold mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h2 class="font-display text-xl font-bold text-slate-900">Complete Answer Review &amp; Explanations</h2>
+        <div class="flex flex-wrap items-center gap-2 no-print" id="review-filters">
+          <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-baby-700 text-white transition">All (25)</button>
+          <button data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-baby-200 text-slate-600 hover:bg-baby-50 transition">Correct</button>
+          <button data-filter="incorrect" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-baby-200 text-slate-600 hover:bg-baby-50 transition">Incorrect</button>
+          <button data-filter="flagged" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-baby-200 text-slate-600 hover:bg-baby-50 transition">Flagged</button>
+        </div>
+      </div>
+      <div id="review-list" class="space-y-4"></div>
+    </main>
+  </div>
+
+  <!-- ==================== QUIZ DATA & APPLICATION LOGIC ==================== -->
+  <script>
+    // ---------- Shared Passages ----------
+    const P1_PASSAGE_1_4 = `The Pratama family lives in a small house near the harbour. Mr. Pratama, a ferry captain, leaves home at five every morning, so his wife, Dewi, prepares breakfast the night before. Their daughter, Ayu, is fifteen and attends the same school as her cousin, Bima, who is Dewi’s brother’s son. Bima’s parents work abroad, therefore he lives with his grandmother, Mrs. Hartono, who is Dewi’s mother. On Sundays, Mrs. Hartono cooks for everyone, and the two teenagers wash the dishes afterwards while Mr. Pratama repairs his old fishing nets. Ayu often complains that her cousin’s dishes are never clean, but Bima insists that his are spotless.`;
+
+    const P1_CONV_5_6 = `Receptionist : Good morning. How may I help you?
+Mrs. Lim     : Good morning. I’m Mrs. Lim, Kevin’s mother. I’d like to see Mr. Okafor, his homeroom teacher.
+Receptionist : I’m afraid Mr. Okafor is on a field trip with his class until noon. However, Ms. Reyes, who teaches Kevin’s English class, is free now.
+Mrs. Lim     : That would be wonderful. Is her office on this floor?
+Receptionist : No, hers is upstairs, beside the library. Mine is the desk you see here, and the staff lounge is opposite it.
+Mrs. Lim     : Thank you. I’ll go up now.
+Receptionist : You’re welcome. Have a pleasant meeting.`;
+
+    const P1_NOTICE_20_21 = `NOTICE - Greenfield School Library
+Opening hours: Monday to Thursday, 7:30 a.m. to 4:00 p.m.; Friday, 7:30 a.m. to 11:30 a.m. Closed on weekends.
+Students may borrow up to three books for ten days. Books on the Reference shelf may not leave the library. Late returns cost 50 cents per book for each day. Teachers may borrow up to six books for twenty days, and their late fine is half the students’ rate.`;
+
+    const P2_PASSAGE_1_4 = `Last month, the Student Council of Harapan High School proposed that every classroom should have a plant. Rina, the council’s chairperson, says that plants make students calmer. As evidence, she points out that Class 10B, which has three plants, has the fewest discipline reports in the school. However, Class 10B’s teacher, Mr. Joko, also lets his students choose their own seats, and his class is the smallest in the school, with only eighteen students. Dani, the treasurer, notes that his sister’s class has no plants but has no discipline reports either. The principal, Mrs. Arifin, has not decided yet; she says she will wait until the council brings stronger evidence.`;
+
+    const P2_PUZZLE_5_6 = `After a family gathering, five items were left on a table: a red umbrella, a blue scarf, a green notebook, a black wallet and a silver watch. They belong to Mr. Salim, Mrs. Salim, their teenage son Tariq, their young daughter Nisa and Grandma. Each person owns exactly one item.
+
+Clue 1: The umbrella does not belong to a male member of the family.
+Clue 2: Tariq’s item is something that is worn.
+Clue 3: The notebook does not belong to an adult.
+Clue 4: Mrs. Salim’s item is neither the scarf nor the watch.
+Clue 5: Grandma’s item is worn around the neck.`;
+
+    const P2_CONV_7_8 = `Lina      : Good afternoon, Sir. May I ask about our group project?
+Mr. Yusuf : Of course. Which group are you in, Hana’s or Mira’s?
+Lina      : Mira’s. Hana’s group presented last week, but ours presents this Wednesday.
+Mr. Yusuf : I see. My rule is simple: I grade a group only after it has presented. So yours hasn’t been graded yet, but Hana’s has. They received a B.`;
+
+    const P2_TEXT_19_20 = `A survey of Pulau Indah in 2025 recorded 40,000 residents. Sixty percent of them were under thirty, and exactly half of those under-thirties lived in the capital, Teluk Baru. Only ten percent of all residents were over sixty. The island’s single high school, SMA 1, had 1,200 students, and its library opened on weekdays only.`;
+
+    const P3_PASSAGE_1_3 = `At dawn, the Nusantara Coastal Museum opens its heavy teak doors. Its curator, Mr. Rahman, insists that every visitor receives a printed map, yet his assistant, Dina, believes that hers—a simple digital code—saves paper and time. Outside, Mr. Rahman’s younger brother, Hendra, lives in an old bungalow beside his wife’s pottery studio. Hendra’s only daughter, Mei, spends every weekend sketching the wooden boats anchored along the harbour, while her uncle, Mr. Rahman, catalogues ancient compasses inside. Whenever tourists ask Mei whether the studio belongs to her father, she smiles politely and replies, “No, it is my mother’s, though the tools inside are mostly hers and mine together.”`;
+
+    const P3_CONV_4_6 = `Officer   : Good evening, Madam. How may I assist you this late?
+Ms. Farah : Good evening, Officer. I’m Ms. Farah, Mr. Tan’s neighbour. I believe I left a brown leather briefcase inside _____ lobby desk area after _____ one-hour seminar this afternoon.
+Officer   : Ah, let me check with our night guard. Excuse me, Beni—is this briefcase _____ or someone else’s?
+Guard     : It isn’t _____. A gentleman dropped it off an hour ago; he said _____ owner forgot to take _____ keys from the side pocket.
+Ms. Farah : That must be my husband’s! He always forgets where he puts _____ things. Thank you both so much; _____ have a peaceful shift.
+Officer   : You’re very welcome, Ms. Farah. Please drive safely, and _____!`;
+
+    const P3_NOTICE_19_20 = `COMMUNITY HALL ANNOUNCEMENT — Taman Melati
+Reading Room Hours: Monday–Friday, 08:00–17:00; Saturday, 09:00–13:00; Closed on Sundays and national holidays.
+Members may borrow up to four magazines for seven days, free of charge. Overdue magazines incur a fine of Rp2,000 per magazine per day. Junior members (under 15) may borrow up to two magazines at a time and pay half the adult overdue rate. Rare archival newspapers may be read only inside the glass-walled study room and cannot be photocopied without the head librarian’s written permission.`;
+
+    // Package 4 TOEFL-style Academic Passages
+    const P4_BIO_PASSAGE = `In the perpetually dark bathypelagic zone—more than one thousand meters beneath the ocean surface—sunlight fails to penetrate, yet the environment is far from devoid of illumination. Nearly seventy-six percent of marine organisms observed at these depths produce bioluminescence, a biochemical emission of cold light generated when a molecule called luciferin reacts with oxygen in the presence of an enzyme known as luciferase. Unlike incandescent bulbs, which waste roughly ninety percent of their energy as heat, bioluminescent reactions convert almost all of their chemical energy directly into visible blue-green light, the wavelength that travels farthest through seawater.
+
+Far from serving merely as an ornamental curiosity, this biological radiance fulfills several indispensable survival functions. Certain species of lanternfish use ventral photophores to match the faint downwelling light from above, a tactic called counter-illumination that erases their silhouettes from predators lurking below. Conversely, the deep-sea anglerfish weaponizes a symbiotic colony of glowing bacteria inside a dorsal lure to entice unwary prey within striking distance. Other invertebrates release luminous clouds to startle attackers, creating a brief optical diversion that allows them to escape into the surrounding abyss. Because each deployment requires metabolic energy, scientists note that these organisms regulate their flashes with remarkable precision rather than glowing continuously.`;
+
+    const P4_UHI_PASSAGE = `As metropolitan areas expand, dark asphalt avenues, concrete towers, and dense concentrations of heat-absorbing roofing replace natural vegetation, producing what climatologists term the urban heat island (UHI) effect. During clear, calm nights, cities frequently remain between three and seven degrees Celsius warmer than neighboring rural districts. The disparity stems primarily from two mechanisms: reduced evapotranspiration, because paved surfaces prevent rainwater from soaking into the soil and cooling the air through plant respiration, and high thermal inertia, which causes masonry to absorb solar radiation by day and re-emit it slowly after sunset.
+
+To mitigate these escalating temperatures without incurring prohibitive electricity costs from mechanical air conditioning, urban planners are increasingly revisiting vernacular architecture. Traditional courtyard houses in arid regions, for instance, orient narrow alleys to channel prevailing breezes while positioning thick, light-colored adobe walls to reflect direct midday glare. Modern adaptations pair high-albedo “cool roofs” with rooftop gardens that trap moisture and insulate the stories below. Although these passive interventions rarely eliminate peak afternoon heat entirely, empirical studies demonstrate that they substantially lower indoor thermal loads and diminish peak demand on municipal power grids.`;
+
+    // Package 5 TOEFL-style Academic Passages
+    const P5_TIDAL_PASSAGE = `Few natural phenomena illustrate the raw interplay between celestial mechanics and coastal geography as dramatically as a tidal bore. Formed when the leading edge of an incoming tide enters a shallow, funnel-shaped river estuary against a seaward current, the advancing water compresses into a steep, roaring wave that surges upstream for dozens of kilometers. Because only a handful of estuaries combine a sufficiently large tidal range with a gently sloping, narrowing riverbed, tidal bores remain exceptionally rare worldwide—the Qiantang River in China, the Severn in England, and the Kampar River in Indonesia being among the most celebrated examples.
+
+Unlike ordinary ocean swells generated by local wind, a tidal bore carries a dense, turbulent mass of water whose arrival can be predicted with astonishing accuracy from lunar cycles. As the bore sweeps inland, it reshapes sediment along the riverbanks and mixes nutrient-rich saltwater with freshwater habitats. Although surfers and spectators travel internationally to witness the spectacle, hydrologists caution that poorly timed boat navigation near a bore can be hazardous, since the sudden reversal of current and submerged eddies frequently overturn small craft.`;
+
+    const P5_WAYFINDING_PASSAGE = `Long before magnetic compasses or satellite positioning systems existed, Polynesian navigators routinely traversed thousands of kilometers of open Pacific Ocean aboard double-hulled voyaging canoes. Their astonishing precision rested not on written charts, but on a disciplined oral tradition known as wayfinding. Apprentices spent decades memorizing a mental “star compass,” associating the rising and setting azimuths of key constellations along the horizon with fixed directional bearings. When overcast skies obscured the stars, navigators shifted seamlessly to alternative environmental cues, reading the rhythmic interference patterns of ocean swells deflected by distant, unseen islands.
+
+Crucially, wayfinding relied on dead reckoning—continuously updating one’s estimated position by integrating direction, speed, and elapsed time—rather than merely reacting to landmarks. Navigators also monitored the flight paths of seabirds such as terns and noddies, noting that certain species forage at sea by day yet reliably return to land at dusk. Modern experimental voyages have validated these ancient methods, confirming that what outsiders once dismissed as lucky guesswork was in fact an extraordinarily sophisticated, empirically tested science of maritime spatial awareness.`;
+
+    // ---------- 5 Complete Packages (25 Questions Each = 125 Total) ----------
+    const PACKAGES = [
+      {
+        id: 'pkg1',
+        badge: 'Package 1',
+        title: 'Foundational Olympiad Challenge',
+        subtitle: '25 Questions • 30 Minutes',
+        description: 'Pratama family passage, Receptionist/Mrs. Lim dialogue, pronouns, articles, adjective order, functional expressions, library notice math, and logic puzzles.',
+        difficulty: 'Intermediate',
+        questions: [
+          {
+            category: 'Reading & Family',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P1_PASSAGE_1_4,
+            question: 'Which statement about the family relationships is necessarily true?',
+            options: [
+              'Mrs. Hartono is Bima’s maternal grandmother and Ayu’s paternal grandmother.',
+              'Mrs. Hartono is Bima’s paternal grandmother and Ayu’s paternal grandmother.',
+              'Mrs. Hartono is Bima’s maternal grandmother and Ayu’s maternal grandmother.',
+              'Mrs. Hartono is Bima’s paternal grandmother and Ayu’s maternal grandmother.'
+            ],
+            answer: 3,
+            explanation: 'Mrs. Hartono is Dewi’s mother, so she is Ayu’s maternal grandmother. Bima is Dewi’s brother’s son, so Mrs. Hartono is Bima’s father’s mother (paternal grandmother).'
+          },
+          {
+            category: 'Reading & Pronouns',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P1_PASSAGE_1_4,
+            question: 'In the last sentence, which explanation of “her cousin’s dishes” and “his” is correct?',
+            options: [
+              '“Her cousin’s dishes” refers to Bima’s, but “his” refers to Mr. Pratama’s dishes.',
+              'Both refer to Bima’s dishes, and “his” is a possessive pronoun standing for “his dishes”.',
+              '“Her cousin’s dishes” refers to Ayu’s, but “his” refers to Bima’s own dishes.',
+              'Both refer to Mr. Pratama’s dishes, and “his” is a possessive adjective here.'
+            ],
+            answer: 1,
+            explanation: 'Ayu’s cousin is Bima, so both refer to Bima’s dishes. “His” is a possessive pronoun standing for “his dishes.”'
+          },
+          {
+            category: 'Reading (EXCEPT)',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P1_PASSAGE_1_4,
+            question: 'All of the following are routines stated in the passage EXCEPT ...',
+            options: [
+              'Bima’s parents return home every Sunday to eat Mrs. Hartono’s food.',
+              'Mr. Pratama leaves home at five o’clock every morning to work on a ferry.',
+              'Dewi prepares breakfast the night before because her husband leaves very early.',
+              'Mrs. Hartono cooks for everyone on Sundays and the teenagers wash the dishes.'
+            ],
+            answer: 0,
+            explanation: 'Bima’s parents work abroad, so the passage never states that they return home every Sunday.'
+          },
+          {
+            category: 'Vocabulary in Context',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P1_PASSAGE_1_4,
+            question: 'In the last sentence, the word “insists” is closest in meaning to ...',
+            options: [
+              'asks politely whether something might be true, in order to avoid an argument',
+              'admits reluctantly that something is true, after others have complained',
+              'says firmly and repeatedly that something is true, even when others disagree',
+              'suggests humbly that something could be true, without any strong feeling'
+            ],
+            answer: 2,
+            explanation: '“Insist” means to state firmly and persistently that something is true, especially when others disagree.'
+          },
+          {
+            category: 'Conversation & Detail',
+            passageLabel: 'Read the conversation (Questions 5–6)',
+            passage: P1_CONV_5_6,
+            question: 'Based on the conversation, which statement is definitely true?',
+            options: [
+              'Ms. Reyes is Kevin’s homeroom teacher, and she is on a field trip until noon.',
+              'Mr. Okafor is Kevin’s homeroom teacher, and he is out with his class until noon.',
+              'Mrs. Lim is Kevin’s English teacher, and she wants to meet Mr. Okafor today.',
+              'Ms. Reyes teaches Kevin’s English class, and her office is opposite the lounge.'
+            ],
+            answer: 1,
+            explanation: 'Mr. Okafor is Kevin’s homeroom teacher and is on a field trip with his class until noon.'
+          },
+          {
+            category: 'Pronoun Reference',
+            passageLabel: 'Read the conversation (Questions 5–6)',
+            passage: P1_CONV_5_6,
+            question: 'In the receptionist’s last long turn, “hers” and “mine” refer to ...',
+            options: [
+              'Ms. Reyes’s office and the receptionist’s desk',
+              'Mrs. Lim’s office and the receptionist’s own desk',
+              'Ms. Reyes’s office and Mrs. Lim’s own desk, respectively',
+              'Mrs. Lim’s office and Ms. Reyes’s own desk, respectively'
+            ],
+            answer: 0,
+            explanation: '“Hers” refers to Ms. Reyes’s office upstairs, and “mine” refers to the receptionist’s desk.'
+          },
+          {
+            category: 'Pronouns & Possessives',
+            question: 'Dina: “Is this pen _____ or _____?”\nRudi: “It isn’t _____. Ask Sinta; _____ always leaves _____ things everywhere.”',
+            options: [
+              'your / hers / mine / she / her',
+              'yours / her / me / she / hers',
+              'yours / hers / mine / she / her',
+              'yours / hers / mine / her / she'
+            ],
+            answer: 2,
+            explanation: 'Possessive pronouns (yours, hers, mine) stand alone; subject pronoun (she) precedes the verb; possessive adjective (her) precedes “things.”'
+          },
+          {
+            category: 'Error Recognition',
+            question: '“Me and my cousin usually spends our holidays at grandmother’s house, and her cooks delicious meals for we.”\nWhich revision corrects ALL the errors?',
+            options: [
+              'My cousin and me usually spend our holidays at our grandmother’s house, and she cooks delicious meals for us.',
+              'My cousin and I usually spends our holidays at our grandmother’s house, and she cooks delicious meals for us.',
+              'My cousin and I usually spend our holidays at our grandmother’s house, and her cooks delicious meals for us.',
+              'My cousin and I usually spend our holidays at our grandmother’s house, and she cooks delicious meals for us.'
+            ],
+            answer: 3,
+            explanation: 'Fixes: “My cousin and I” (subject), “spend” (plural verb), “she” (subject), and “us” (object after preposition “for”).'
+          },
+          {
+            category: 'Articles (a/an)',
+            question: 'Which sentence uses articles correctly?',
+            options: [
+              'After an hour-long meeting, an MP bought a one-way ticket to a European city.',
+              'After a hour-long meeting, an MP bought a one-way ticket to an European city.',
+              'After an hour-long meeting, a MP bought an one-way ticket to a European city.',
+              'After an hour-long meeting, an MP bought an one-way ticket to an European city.'
+            ],
+            answer: 0,
+            explanation: 'Article choice depends on sound: an hour (silent h), an MP (/em/), a one-way (/w/), a European (/j/).'
+          },
+          {
+            category: 'Adjectives Order',
+            question: 'All of the following noun phrases use the correct order of adjectives EXCEPT ...',
+            options: [
+              'a lovely little old brick cottage',
+              'a cotton blue Japanese shirt',
+              'a large round wooden table',
+              'a silver Italian sports car'
+            ],
+            answer: 1,
+            explanation: 'Order is Color → Origin → Material, so it must be “a blue Japanese cotton shirt.”'
+          },
+          {
+            category: 'Functional Expressions',
+            question: 'At 8 p.m., Rika is introduced to her friend’s grandfather and, later, says goodbye to him.\nWhich pair of expressions is the MOST appropriate?',
+            options: [
+              '“Good evening, Sir. It’s a pleasure to see you again.” / “Good night, Sir. It was a pleasure meeting you.”',
+              '“Good night, Sir. It’s a pleasure to meet you.” / “Good evening, Sir. It was a pleasure meeting you.”',
+              '“Good evening, Sir. It’s a pleasure to meet you.” / “Good evening, Sir. It was a pleasure meeting you.”',
+              '“Good evening, Sir. It’s a pleasure to meet you.” / “Good night, Sir. It was a pleasure meeting you.”'
+            ],
+            answer: 3,
+            explanation: 'Use “Good evening” to greet at 8 p.m. and “It’s a pleasure to meet you” for a first meeting; “Good night” when parting.'
+          },
+          {
+            category: 'Dialogue Completion',
+            question: 'Interviewer: “Thank you for coming, Ms. Putri. We will contact you by Friday.”\nMs. Putri: “_____”',
+            options: [
+              'Thank you for your time, and I look forward to hear from you soon.',
+              'Thank you for your time, and I am looking forward to hear from you soon.',
+              'Thank you for your time, and I look forward to hearing from you soon.',
+              'Thank you for your time, and I look forward to have heard from you soon.'
+            ],
+            answer: 2,
+            explanation: '“Look forward to” is followed by a gerund (-ing): “hearing from you soon.”'
+          },
+          {
+            category: 'Sentence Arrangement',
+            question: 'Arrange the sentences logically:\n(1) However, her younger brother, who is only seven, prefers to stay at home.\n(2) Every Sunday, Nadia and her friends cycle to the lake near their village.\n(3) He says that the water there is too cold for him.\n(4) They usually take sandwiches, and Nadia packs hers in a small blue bag.',
+            options: [
+              '2 - 1 - 4 - 3',
+              '2 - 4 - 1 - 3',
+              '4 - 2 - 1 - 3',
+              '2 - 4 - 3 - 1'
+            ],
+            answer: 1,
+            explanation: '(2) introduces Nadia and her friends → (4) “They” → (1) contrast with younger brother → (3) “He says...”'
+          },
+          {
+            category: 'Error Recognition',
+            question: '“Each of the girls in the choir bring her own sheet music, and the teacher’s assistant checks them before every rehearsal.”\nWhich part of the sentence contains an error?',
+            options: [
+              'bring her own sheet music',
+              'Each of the girls in the choir',
+              'checks them',
+              'before every rehearsal'
+            ],
+            answer: 0,
+            explanation: '“Each” is singular, so the verb must be “brings” instead of “bring.”'
+          },
+          {
+            category: 'Possessive & Apostrophe',
+            question: '“These notebooks aren’t your’s; they are Rina’s, and that pen is her’s, not mine.”\nWhich words are incorrect?',
+            options: [
+              '“Rina’s” and “her’s” only',
+              '“your’s” and “mine” only',
+              '“aren’t” and “Rina’s” only',
+              '“your’s” and “her’s” only'
+            ],
+            answer: 3,
+            explanation: 'Possessive pronouns never take apostrophes: write “yours” and “hers.”'
+          },
+          {
+            category: 'Logic Puzzle',
+            question: 'Ari, Bella, Citra and Dion each own one device: a laptop, a tablet, a phone or a camera.\n1. Neither Ari nor Dion owns the tablet.\n2. Citra owns neither the camera nor the phone.\n3. The laptop belongs neither to Ari nor to Bella.\n4. Dion does not own the camera.\n5. Bella’s device is not the phone.\n6. The laptop is not Dion’s.\nWhich statement is true?',
+            options: [
+              'The camera is Bella’s, the tablet is Citra’s, the laptop is Dion’s, and the phone is Ari’s.',
+              'The camera is Ari’s, the tablet is Citra’s, the laptop is Bella’s, and the phone is Dion’s.',
+              'The camera is Ari’s, the tablet is Bella’s, the laptop is Citra’s, and the phone is Dion’s.',
+              'The camera is Bella’s, the tablet is Ari’s, the laptop is Citra’s, and the phone is Dion’s.'
+            ],
+            answer: 2,
+            explanation: 'From (3) & (6) Citra = laptop; from (1) Bella = tablet; from (4) Ari = camera; leaving Dion = phone.'
+          },
+          {
+            category: 'Functional Expressions',
+            question: 'Which question-answer pair is MISMATCHED?',
+            options: [
+              '“How often do they visit you?” - “They visited me last week.”',
+              '“Whose bag is this?” - “It’s Hana’s; she left it here.”',
+              '“Who does your sister live with?” - “She lives with our aunt.”',
+              '“Which of the two jackets is yours?” - “The grey one is mine.”'
+            ],
+            answer: 0,
+            explanation: '“How often...?” asks for frequency, not a single past time (“last week”).'
+          },
+          {
+            category: 'Vocabulary (EXCEPT)',
+            question: 'All of the following adjectives describe a person who is unwilling to spend or share money EXCEPT ...',
+            options: [
+              'miserly',
+              'open-handed',
+              'stingy',
+              'tight-fisted'
+            ],
+            answer: 1,
+            explanation: '“Open-handed” means generous, the opposite of miserly, stingy, and tight-fisted.'
+          },
+          {
+            category: 'Vocabulary: Things',
+            question: 'Which object is described: “It holds several sheets of paper together by pressing a thin metal fastener through them”?',
+            options: [
+              'a paper clip, which grips the sheets without piercing them',
+              'a hole punch, which cuts round holes through the sheets',
+              'a stapler, which drives a thin metal staple through the sheets',
+              'a binder clip, which clamps the sheets with a metal spring'
+            ],
+            answer: 2,
+            explanation: 'Only a stapler presses a thin metal staple through sheets of paper.'
+          },
+          {
+            category: 'Reading: Notice',
+            passageLabel: 'Read the notice (Questions 20–21)',
+            passage: P1_NOTICE_20_21,
+            question: 'Mr. Dani, a teacher, borrowed four books and returned them eight days after the due date. How much must he pay?',
+            options: [
+              'He pays $16.00 because all borrowers pay the same fine for each late book per day.',
+              'He pays $4.00 because the fine is charged once for the whole group of late books.',
+              'He pays $2.00 because teachers pay half the rate and only for the first two days.',
+              'He pays $8.00 because teachers pay half the student rate for each late book per day.'
+            ],
+            answer: 3,
+            explanation: 'Teachers pay half of $0.50 = $0.25/book/day. 4 books × 8 days × $0.25 = $8.00.'
+          },
+          {
+            category: 'Reading: Notice',
+            passageLabel: 'Read the notice (Questions 20–21)',
+            passage: P1_NOTICE_20_21,
+            question: 'Which request will the library NOT be able to accept?',
+            options: [
+              'A student borrows three novels on Thursday at 3:45 p.m.',
+              'A student borrows a Reference atlas on Friday at 10:00 a.m. for the weekend.',
+              'A teacher borrows five books on Monday for eighteen days.',
+              'A student returns two books on Tuesday at 7:45 a.m.'
+            ],
+            answer: 1,
+            explanation: 'Books on the Reference shelf may not leave the library.'
+          },
+          {
+            category: 'Possessive ’s',
+            question: 'Tom and Jerry share one book, but each of them owns a different bike.\nWhich sentence expresses this correctly?',
+            options: [
+              'Tom and Jerry’s book is new, but Tom’s and Jerry’s bikes are old.',
+              'Tom’s and Jerry’s book is new, but Tom and Jerry’s bikes are old.',
+              'Tom and Jerry’s book is new, but Tom and Jerry’s bikes are old.',
+              'Tom’s and Jerry’s book is new, but Tom’s and Jerry’s bikes are old.'
+            ],
+            answer: 0,
+            explanation: 'Joint ownership adds ’s to the last name only; separate ownership adds ’s to each name.'
+          },
+          {
+            category: 'Subject-Verb Agreement',
+            question: 'Which sentence is correct?',
+            options: [
+              'My uncle, together with his two sons, run a bakery that doesn’t open on Sundays.',
+              'My uncle, together with his two sons, runs a bakery that don’t open on Sundays.',
+              'My uncle, together with his two sons, runs a bakery that doesn’t open on Sundays.',
+              'My uncle, together with his two sons, run a bakery that don’t open on Sundays.'
+            ],
+            answer: 2,
+            explanation: '“Together with his two sons” does not pluralize “My uncle” (→ runs). “Bakery” is singular (→ doesn’t).'
+          },
+          {
+            category: 'Functional Expressions',
+            question: 'Mr. Hadi: “Would you mind opening the window? It’s rather stuffy in here.”\nSalma: “_____”',
+            options: [
+              'Yes, of course. I’ll open it right away, Sir.',
+              'No, I’d rather not. I’ll open it right away, Sir.',
+              'Yes, I would. I’ll open it right away, Sir.',
+              'Not at all. I’ll open it right away, Sir.'
+            ],
+            answer: 3,
+            explanation: '“Not at all” politely agrees to a “Would you mind...?” request.'
+          },
+          {
+            category: 'Family Tree',
+            question: 'Fina says, “Eko is my father’s sister’s son, and Mia is Eko’s only sister.” Which statement is definitely true?',
+            options: [
+              'Mia is Fina’s niece, and Fina’s father is Eko’s uncle.',
+              'Mia is Fina’s cousin, and Fina’s father is Eko’s uncle.',
+              'Mia is Fina’s cousin, and Fina’s father is Eko’s grandfather.',
+              'Mia is Fina’s sister, and Fina’s father is Eko’s uncle.'
+            ],
+            answer: 1,
+            explanation: 'Eko and his sister Mia are both Fina’s cousins; Fina’s father is Eko’s uncle.'
+          }
+        ]
+      },
+      {
+        id: 'pkg2',
+        badge: 'Package 2',
+        title: 'Critical Thinking & Logic Challenge',
+        subtitle: '25 Questions • 30 Minutes',
+        description: 'Harapan High School plants passage, 5-item family puzzle, Lina/Mr. Yusuf dialogue, scheduled future, pronoun case, Pulau Indah survey, syllogisms, and assumptions.',
+        difficulty: 'Challenging',
+        questions: [
+          {
+            category: 'Critical Reading',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P2_PASSAGE_1_4,
+            question: 'Which statement best describes the main weakness in Rina’s reasoning, based on the details in the passage?',
+            options: [
+              'She assumes that Class 10B is the only class in the school that has plants in its room.',
+              'She assumes that Mr. Joko’s students are calmer because he is a better teacher than the others.',
+              'She assumes that plants caused the low number of reports, although class size and seating could also explain it.',
+              'She assumes that discipline reports are the only possible way to measure whether students are calm.'
+            ],
+            answer: 2,
+            explanation: 'Rina ignores confounding variables (smallest class size and flexible seating) that could explain the fewer reports.'
+          },
+          {
+            category: 'Critical Reading',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P2_PASSAGE_1_4,
+            question: 'Dani’s example about his sister’s class most directly challenges which idea?',
+            options: [
+              'It shows that plants are not required for low reports, but it does not prove that they have no effect.',
+              'It proves that plants have no effect on students’ behaviour in any classroom at all.',
+              'It proves that Class 10B’s discipline reports were counted incorrectly by the school.',
+              'It shows that smaller classes always have fewer reports, so Mr. Joko deserves the credit.'
+            ],
+            answer: 0,
+            explanation: 'Zero reports without plants proves plants are not necessary, though not necessarily useless.'
+          },
+          {
+            category: 'Critical Reading',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P2_PASSAGE_1_4,
+            question: 'Which of the following would NOT help the council test whether plants really reduce discipline reports?',
+            options: [
+              'Comparing the reports of Class 10B before and after the plants were added.',
+              'Comparing several classes of equal size that differ only in having plants.',
+              'Placing plants in randomly chosen classes and comparing all classes after a term.',
+              'Counting how many students in Class 10B enjoy gardening as a hobby.'
+            ],
+            answer: 3,
+            explanation: 'Gardening as a hobby does not test the causal impact of plants on discipline reports.'
+          },
+          {
+            category: 'Vocabulary in Context',
+            passageLabel: 'Read the passage (Questions 1–4)',
+            passage: P2_PASSAGE_1_4,
+            question: 'In the passage, “stronger evidence” most likely means evidence that ...',
+            options: [
+              'shows that more students and teachers in the school like having plants in the room',
+              'makes it harder to explain the result by anything other than the plants themselves',
+              'shows that other schools have also kept plants in their classrooms for many years',
+              'shows that plants are cheaper than other ways of improving students’ behaviour'
+            ],
+            answer: 1,
+            explanation: 'Stronger causal evidence rules out alternative explanations.'
+          },
+          {
+            category: 'Logic Puzzle',
+            passageLabel: 'Read the puzzle (Questions 5–6)',
+            passage: P2_PUZZLE_5_6,
+            question: 'Which statement is true?',
+            options: [
+              'The umbrella is Mrs. Salim’s, the watch is Tariq’s, and the wallet is Mr. Salim’s.',
+              'The umbrella is Grandma’s, the watch is Tariq’s, and the wallet is Mr. Salim’s.',
+              'The umbrella is Mrs. Salim’s, the watch is Mr. Salim’s, and the wallet is Tariq’s.',
+              'The umbrella is Nisa’s, the watch is Tariq’s, and the wallet is Mrs. Salim’s.'
+            ],
+            answer: 0,
+            explanation: 'Grandma=scarf, Nisa=notebook, Mrs. Salim=umbrella, Tariq=watch, Mr. Salim=wallet.'
+          },
+          {
+            category: 'Logic Puzzle',
+            passageLabel: 'Read the puzzle (Questions 5–6)',
+            passage: P2_PUZZLE_5_6,
+            question: 'Which clue is NOT necessary to reach the single correct solution?',
+            options: [
+              'Clue 1, because Nisa’s notebook already decides who owns the umbrella.',
+              'Clue 2, because Grandma’s scarf already decides what Tariq owns.',
+              'Clue 4, because the other four clues already force Mrs. Salim’s item to be the umbrella.',
+              'Clue 5, because the other four clues already force Grandma’s item to be the scarf.'
+            ],
+            answer: 2,
+            explanation: 'Even without Clue 4, the remaining clues uniquely assign Mrs. Salim to the umbrella.'
+          },
+          {
+            category: 'Conversation & Logic',
+            passageLabel: 'Read the conversation (Questions 7–8)',
+            passage: P2_CONV_7_8,
+            question: 'Which conclusion is logically valid?',
+            options: [
+              'Lina’s group has already been graded, but Hana’s group has not presented yet.',
+              'Lina’s group has not been graded, and Hana’s group received a B.',
+              'Lina’s group has not been graded, and Hana’s group will present on Wednesday.',
+              'Lina’s group has been graded B, and Hana’s group will present on Wednesday.'
+            ],
+            answer: 1,
+            explanation: 'Lina is in Mira’s group (ungraded); Hana’s group already presented and got a B.'
+          },
+          {
+            category: 'Functional Expressions',
+            passageLabel: 'Read the conversation (Questions 7–8)',
+            passage: P2_CONV_7_8,
+            question: 'Lina wants to ask Mr. Yusuf to move her group’s presentation to Thursday. Which line is the MOST appropriate?',
+            options: [
+              '“Sir, you must let our group present on Thursday instead, please.”',
+              '“Sir, our group presents on Thursday instead, so please write it down.”',
+              '“Sir, do you want our group to present on Thursday instead of Wednesday?”',
+              '“Sir, would it be possible for our group to present on Thursday instead?”'
+            ],
+            answer: 3,
+            explanation: '“Would it be possible for...?” is the most polite and formal student request.'
+          },
+          {
+            category: 'Error Recognition',
+            question: 'Which part of the sentence contains an error?\n“A number of students in my sister’s class was absent yesterday because several of them have the flu.”',
+            options: [
+              'A number of students in my sister’s class',
+              'was absent yesterday',
+              'because several of them',
+              'have the flu'
+            ],
+            answer: 1,
+            explanation: '“A number of” takes a plural verb: “were absent yesterday.”'
+          },
+          {
+            category: 'Present Simple (Future)',
+            question: 'In which sentence does the present simple refer to a scheduled FUTURE event, not a habit?',
+            options: [
+              'The film starts at eight tonight, so we must leave now.',
+              'The bus leaves at six every morning, so we must wake early.',
+              'My uncle usually starts work at eight, so he leaves early.',
+              'The shop opens at nine on weekdays, so we go before school.'
+            ],
+            answer: 0,
+            explanation: '“Tonight” signals a single future scheduled event rather than a routine habit.'
+          },
+          {
+            category: 'Pronoun Case',
+            question: 'Which sentence is correct?',
+            options: [
+              'Between you and I, the teacher gave Rina and me extra work.',
+              'Between you and me, the teacher gave Rina and I extra work.',
+              'Between you and me, the teacher gave Rina and me extra work.',
+              'Between you and I, the teacher gave Rina and I extra work.'
+            ],
+            answer: 2,
+            explanation: 'Use object pronoun “me” after both the preposition “between” and the verb “gave.”'
+          },
+          {
+            category: 'Articles (Zero Article)',
+            question: 'In which sentence should the blank stay EMPTY (no article)?',
+            options: [
+              'Please close _____ door when you leave the room.',
+              'He wants to become _____ pilot, just like his father.',
+              'We spent our holiday in _____ Netherlands last summer.',
+              '_____ Mount Bromo attracts thousands of visitors every year.'
+            ],
+            answer: 3,
+            explanation: 'Individual mountain names (Mount Bromo) take no article.'
+          },
+          {
+            category: 'Apostrophe',
+            question: 'In which sentence is the apostrophe used INCORRECTLY?',
+            options: [
+              'The teachers’ lounge is on the second floor of the new building.',
+              'The company’s employees received it’s annual bonus yesterday.',
+              'The children’s books are on the lowest shelf near the window.',
+              'My sister-in-law’s car is parked outside the school gate today.'
+            ],
+            answer: 1,
+            explanation: '“It’s” means “it is.” The possessive adjective is “its” without an apostrophe.'
+          },
+          {
+            category: 'Vocabulary',
+            question: 'The manager’s reply was _____; it neither accepted nor rejected our proposal.',
+            options: ['noncommittal', 'decisive', 'hostile', 'delighted'],
+            answer: 0,
+            explanation: '“Noncommittal” means avoiding taking a definite side or decision.'
+          },
+          {
+            category: 'Vocabulary: Tools',
+            question: 'A student must erase a pencil mistake, measure a 12 cm line and draw a 90-degree angle. Which is the SMALLEST set of tools that allows all three tasks?',
+            options: [
+              'an eraser and a ruler',
+              'a ruler and a protractor',
+              'a sharpener, a ruler and a compass',
+              'an eraser, a ruler and a protractor'
+            ],
+            answer: 3,
+            explanation: 'Eraser removes pencil, ruler measures 12 cm, protractor draws 90° angles.'
+          },
+          {
+            category: 'Sentence Arrangement',
+            question: 'Arrange the sentences into a logical paragraph.\n(1) As a result, it now opens six days a week.\n(2) At first, nobody expected the idea to work.\n(3) Last year, a retired teacher turned a room in her house into a library and began lending her own books to neighbours.\n(4) Soon, the library, once almost empty, was crowded with readers.\n(5) Within months, however, other families donated theirs, too.',
+            options: ['3 - 5 - 2 - 4 - 1', '2 - 3 - 5 - 4 - 1', '3 - 2 - 5 - 4 - 1', '3 - 2 - 4 - 5 - 1'],
+            answer: 2,
+            explanation: '(3) origin → (2) doubt → (5) donations → (4) growth → (1) final result.'
+          },
+          {
+            category: 'Functional Expressions',
+            question: 'Which situation does NOT match the expression used?',
+            options: [
+              'A guest meets his host’s mother for the first time: “Nice to see you again, Madam.”',
+              'A student meets the principal at 7 a.m.: “Good morning, Ma’am.”',
+              'A friend leaves a party at midnight: “Good night, everyone. See you soon.”',
+              'Two classmates meet after the holidays: “Long time no see! How have you been?”'
+            ],
+            answer: 0,
+            explanation: '“Nice to see you again” implies a previous meeting, not a first introduction.'
+          },
+          {
+            category: 'Dialogue Completion',
+            question: 'Ben: “Did you finish the report?”\nCara: “_____”\nBen: “Then I’ll wait until you finish.”',
+            options: [
+              'Yes, I have. I’m still working on the last section.',
+              'Not yet. I’m still working on the last section.',
+              'Yes, I have. I’ve just finished the last section.',
+              'Not yet. I’ve just finished the last section.'
+            ],
+            answer: 1,
+            explanation: 'Ben’s reply shows Cara has not finished yet and is still working.'
+          },
+          {
+            category: 'Reading & Data',
+            passageLabel: 'Read the text (Questions 19–20)',
+            passage: P2_TEXT_19_20,
+            question: 'How many residents under thirty lived outside Teluk Baru?',
+            options: [
+              '24,000 residents, because that is the total number of people under thirty on the island.',
+              '20,000 residents, because half of the island’s total population lived outside the capital.',
+              '12,000 residents, because half of the 24,000 under-thirties lived elsewhere.',
+              '4,000 residents, because ten percent of all residents were over sixty on the island.'
+            ],
+            answer: 2,
+            explanation: '60% of 40,000 = 24,000 under thirty; half of them = 12,000 outside Teluk Baru.'
+          },
+          {
+            category: 'Reading & Inference',
+            passageLabel: 'Read the text (Questions 19–20)',
+            passage: P2_TEXT_19_20,
+            question: 'Which statement CANNOT be concluded from the text?',
+            options: [
+              'Exactly 4,000 residents were over sixty.',
+              'Exactly 16,000 residents were thirty or older.',
+              'Teluk Baru had at least 12,000 residents.',
+              'All 1,200 students at SMA 1 were under thirty.'
+            ],
+            answer: 3,
+            explanation: 'The text never explicitly states the ages of all 1,200 students at SMA 1.'
+          },
+          {
+            category: 'Family Logic',
+            question: 'Mrs. Wati has two children, Doni and Sinta. Doni is married to Lia, and Sinta is married to Beni. Doni and Lia have one son, Aldo.\nWhich statement is NOT correct?',
+            options: [
+              'Lia is Sinta’s aunt through her marriage to Doni.',
+              'Beni is Aldo’s uncle by marriage.',
+              'Sinta is Lia’s sister-in-law.',
+              'Doni is Beni’s brother-in-law.'
+            ],
+            answer: 0,
+            explanation: 'Lia is married to Sinta’s brother, so Lia is Sinta’s sister-in-law, not her aunt.'
+          },
+          {
+            category: 'Syllogism',
+            question: 'Read the statements.\n(1) Every student in the debate club studies English.\n(2) Some students who study English also study French.\n(3) No student who studies French is in the swimming team.\nWhich conclusion is definitely true?',
+            options: [
+              'Some debate club members must study French as well as English.',
+              'No debate club member can be in the swimming team.',
+              'A student who does not study English cannot be a debate club member.',
+              'Every student who studies English must be a member of the debate club.'
+            ],
+            answer: 2,
+            explanation: 'Contrapositive of (1): if all debate members study English, non-English students cannot be in the debate club.'
+          },
+          {
+            category: 'Vocabulary in Context',
+            question: '“The assistant smiled and said, ‘Take your time, Sir,’ but she kept glancing at the clock, and her words sounded hollow.”\nIn this context, “hollow” suggests that her words were ...',
+            options: [
+              'spoken loudly so that everyone could hear them',
+              'polite in form but not sincere in feeling',
+              'meaningless because she did not understand him',
+              'too quiet for the customer to hear clearly'
+            ],
+            answer: 1,
+            explanation: 'Glancing at the clock contradicts her polite words, making them sound insincere.'
+          },
+          {
+            category: 'Pronoun Case',
+            question: 'Which sentence contains an error in pronoun case?',
+            options: [
+              'My parents and I are going to visit them on Sunday.',
+              'Dewi and she are cousins, and the teacher knows them both.',
+              'Nobody except Dina and me knows the answer to the riddle.',
+              'The prize was shared between Ari and she.'
+            ],
+            answer: 3,
+            explanation: 'After preposition “between,” use object pronoun “her,” not “she.”'
+          },
+          {
+            category: 'Critical Assumption',
+            question: '“The library is closed on Fridays, so Sinta will not be able to return her book on Friday.”\nWhich assumption does this conclusion depend on?',
+            options: [
+              'Sinta can return her book only at the library, and only when it is open.',
+              'Sinta wants to return her book on a Friday rather than on another day.',
+              'The library is also closed on Saturdays and on every other weekend day.',
+              'Sinta has borrowed more than one book from the library this month.'
+            ],
+            answer: 0,
+            explanation: 'Without that assumption, Sinta could return the book via an outside drop-box.'
+          }
+        ]
+      },
+      {
+        id: 'pkg3',
+        badge: 'Package 3',
+        title: 'HOTS Olympiad Challenge',
+        subtitle: '25 Questions • 30 Minutes',
+        description: 'High-distractor Olympiad questions covering the full outline: multi-blank dialogues, possessive traps, articles, EXCEPT questions, and deep inference.',
+        difficulty: 'Olympiad HOTS',
+        questions: [
+          {
+            category: 'Reading & Family',
+            passageLabel: 'Read the passage (Questions 1–3)',
+            passage: P3_PASSAGE_1_3,
+            question: 'Which statement about the family and ownership relationships in the passage is necessarily true?',
+            options: [
+              'Mei is Mr. Rahman’s niece, and the pottery studio belongs to Hendra’s wife.',
+              'Mei is Mr. Rahman’s cousin, and the pottery studio belongs to Hendra’s sister.',
+              'Mei is Mr. Rahman’s niece, and the pottery studio belongs to Dina’s mother.',
+              'Mei is Mr. Rahman’s sister, and the pottery studio belongs to Hendra’s wife.'
+            ],
+            answer: 0,
+            explanation: 'Mei is Mr. Rahman’s brother’s daughter (niece). She says the studio belongs to her mother (Hendra’s wife).'
+          },
+          {
+            category: 'Pronoun Reference',
+            passageLabel: 'Read the passage (Questions 1–3)',
+            passage: P3_PASSAGE_1_3,
+            question: 'In the passage, what do “hers” (line 2) and “hers and mine” (last sentence) refer to, respectively?',
+            options: [
+              'Dina’s printed map, and the museum’s compasses and boats',
+              'Dina’s alternative method, and the tools owned by Mei’s mother and Mei',
+              'Mr. Rahman’s digital code, and the pottery studio owned by Mei and Hendra',
+              'Dina’s assistant role, and the tools owned by Mr. Rahman and Mei'
+            ],
+            answer: 1,
+            explanation: '“Hers” = Dina’s digital code system; “hers and mine” = the tools shared by Mei’s mother and Mei.'
+          },
+          {
+            category: 'Reading (EXCEPT)',
+            passageLabel: 'Read the passage (Questions 1–3)',
+            passage: P3_PASSAGE_1_3,
+            question: 'All of the following details are supported by the passage EXCEPT ...',
+            options: [
+              'Mr. Rahman prefers giving visitors printed maps instead of digital codes.',
+              'Mei regularly spends her weekends drawing the wooden harbour boats.',
+              'Hendra lives next to the pottery studio and helps catalogue compasses.',
+              'Tourists sometimes mistakenly assume that Hendra owns the pottery studio.'
+            ],
+            answer: 2,
+            explanation: 'Mr. Rahman catalogues the ancient compasses inside the museum, not Hendra.'
+          },
+          {
+            category: 'Multi-Blank Dialogue',
+            passageLabel: 'Read the dialogue (Questions 4–6)',
+            passage: P3_CONV_4_6,
+            question: 'Choose the best words for the FIRST TWO blanks:\n“...inside _____ lobby desk area after _____ one-hour seminar...”',
+            options: ['an / an', 'the / a', 'a / an', 'the / an'],
+            answer: 1,
+            explanation: '“the lobby desk area” is specific; “a one-hour seminar” uses “a” because “one” begins with consonant sound /w/.'
+          },
+          {
+            category: 'Multi-Blank Dialogue',
+            passageLabel: 'Read the dialogue (Questions 4–6)',
+            passage: P3_CONV_4_6,
+            question: 'Choose the best words for the FOUR middle blanks:\n“...is this briefcase _____?” / “It isn’t _____. ...he said _____ owner forgot to take _____ keys...”',
+            options: [
+              'your / my / its / his',
+              'yours / mine / it’s / her',
+              'yours / mine / its / his',
+              'your’s / mine / its / his'
+            ],
+            answer: 2,
+            explanation: 'Standalone possessive pronouns: yours, mine. Possessive adjective: its (no apostrophe). Matching “gentleman”: his.'
+          },
+          {
+            category: 'Multi-Blank Dialogue',
+            passageLabel: 'Read the dialogue (Questions 4–6)',
+            passage: P3_CONV_4_6,
+            question: 'Choose the best words for the LAST THREE blanks:\n“...puts _____ things. Thank you both so much; _____ have a peaceful shift.” / “...and _____!”',
+            options: [
+              'his / I hope you / good night',
+              'her / I hope you / good evening',
+              'his / you are / good morning',
+              'him / I hope you / good night'
+            ],
+            answer: 0,
+            explanation: '“his things” (husband), “I hope you” (polite wish), “good night” (leave-taking at night).'
+          },
+          {
+            category: 'Present Simple',
+            question: 'Which sentence uses the Present Simple tense with complete grammatical accuracy?',
+            options: [
+              'Neither the captain nor his sailors knows when the ferry arrives tonight.',
+              'Neither the sailors nor the captain know when the ferry arrives tonight.',
+              'Neither the sailors nor the captain knows when the ferry arrives tonight.',
+              'Neither the captain nor his sailors knows when the ferry arrive tonight.'
+            ],
+            answer: 2,
+            explanation: 'With “neither...nor,” the verb agrees with the nearer subject (“captain” → “knows”).'
+          },
+          {
+            category: 'Pronouns & Case',
+            question: '“No one besides _____ and _____ understands why _____ always blame _____ for the delay.”',
+            options: ['he / me / they / us', 'him / me / they / us', 'him / I / them / we', 'he / I / they / we'],
+            answer: 1,
+            explanation: 'After “besides,” use object pronouns (him/me); subject of clause (they); object of “blame” (us).'
+          },
+          {
+            category: 'Possessive ’s',
+            question: 'All of the following sentences use possessive forms CORRECTLY EXCEPT ...',
+            options: [
+              'The children’s backpacks were lined up beside the principal’s office.',
+              'Raka and Sari’s father attends every parent-teacher meeting together.',
+              'The girls’ locker room is located opposite the men’s restroom.',
+              'Both my brother’s-in-law cars are parked inside the garage today.'
+            ],
+            answer: 3,
+            explanation: 'Compound nouns place ’s at the end: “my brothers-in-law’s cars.”'
+          },
+          {
+            category: 'Articles (a/an)',
+            question: 'Which sentence contains NO article errors?',
+            options: [
+              'In an unexpected twist, an honest heir bought an university library.',
+              'In a unexpected twist, a honest heir bought a university library.',
+              'In an unexpected twist, an honest heir bought a university library.',
+              'In an unexpected twist, a honest heir bought a university library.'
+            ],
+            answer: 2,
+            explanation: 'an unexpected (/ʌ/), an honest (silent h), a university (/j/).'
+          },
+          {
+            category: 'Adjectives Order',
+            question: 'Select the noun phrase that arranges ALL adjectives in the standard English order.',
+            options: [
+              'an elegant wooden small rectangular Indonesian jewellery box',
+              'an elegant small rectangular Indonesian wooden jewellery box',
+              'a small elegant Indonesian rectangular wooden jewellery box',
+              'an Indonesian elegant small wooden rectangular jewellery box'
+            ],
+            answer: 1,
+            explanation: 'Opinion → Size → Shape → Origin → Material → Purpose.'
+          },
+          {
+            category: 'Vocabulary (EXCEPT)',
+            question: 'All of the following adjectives suggest that a person speaks clearly and persuasively EXCEPT ...',
+            options: ['articulate', 'eloquent', 'incoherent', 'fluent'],
+            answer: 2,
+            explanation: '“Incoherent” means unclear and confusing.'
+          },
+          {
+            category: 'Vocabulary: Things',
+            question: 'Which pair correctly matches an object with its precise function?',
+            options: [
+              'a thermostat — measures air pressure to forecast tropical storms',
+              'a protractor — measures and draws angles accurately in degrees',
+              'a barometer — regulates the temperature of a room automatically',
+              'a colander — seals hot beverages tightly inside an insulated bottle'
+            ],
+            answer: 1,
+            explanation: 'A protractor measures and draws angles in degrees.'
+          },
+          {
+            category: 'Family Logic',
+            question: 'Dina says: “Tono is my mother’s only brother’s son, and Lina is Tono’s sister-in-law.” If Tono has only one sibling, who is Lina?',
+            options: [
+              'Lina is married to Tono’s brother, making her Tono’s wife.',
+              'Lina is married to Tono’s sister, making her Dina’s aunt.',
+              'Lina is married to Tono’s brother, making her Dina’s cousin-in-law.',
+              'Lina is Tono’s mother, making her Dina’s maternal grandmother.'
+            ],
+            answer: 2,
+            explanation: 'Tono is Dina’s cousin, so his brother’s wife Lina is Dina’s cousin-in-law.'
+          },
+          {
+            category: 'Error Recognition',
+            question: '“Each of the committee members submit their report before Friday, and the secretary files it in the cabinet.”\nWhich revision is formally correct?',
+            options: [
+              'Each of the committee members submits his or her report before Friday, and the secretary files it in the cabinet.',
+              'Each of the committee members submit his or her report before Friday, and the secretary file it in the cabinet.',
+              'Each of the committee members submits their report before Friday, and the secretary file it in the cabinet.',
+              'Each of the committee members submit their reports before Friday, and the secretary files them in the cabinet.'
+            ],
+            answer: 0,
+            explanation: '“Each” is singular → “submits his or her report,” and “secretary” → “files it.”'
+          },
+          {
+            category: 'Error Recognition',
+            question: 'Identify the sentence that is COMPLETELY free of grammatical errors.',
+            options: [
+              'The box of antique spoons sit on the top shelf beside the clock.',
+              'Every teacher and every student have received an invitation letter.',
+              'Mathematics, along with physics, are taught by Mr. Anwar here.',
+              'Neither the keys nor the wallet was left on the dining table.'
+            ],
+            answer: 3,
+            explanation: 'With “neither...nor,” the verb agrees with the nearer singular subject (“wallet” → “was left”).'
+          },
+          {
+            category: 'Sentence Arrangement',
+            question: 'Arrange into a coherent paragraph:\n(1) Consequently, she now keeps a spare umbrella in her locker.\n(2) Last Tuesday, however, a sudden downpour soaked her completely.\n(3) Rani usually walks home from school without checking the sky.\n(4) Even worse, she had left her laptop inside her thin canvas bag.\n(5) By the time she arrived, both her uniform and notes were dripping.',
+            options: ['3 - 2 - 4 - 5 - 1', '3 - 4 - 2 - 5 - 1', '2 - 3 - 4 - 5 - 1', '3 - 2 - 5 - 4 - 1'],
+            answer: 0,
+            explanation: '(3) habit → (2) twist → (4) escalation → (5) arrival state → (1) consequence.'
+          },
+          {
+            category: 'Functional Expressions',
+            question: 'Which greeting/leave-taking pair is NOT appropriate for the situation given?',
+            options: [
+              'Meeting a visiting ambassador at 2 p.m.: “Good afternoon, Your Excellency. It’s an honour to meet you.”',
+              'Parting from a colleague at 9 a.m. before a flight: “Good morning, and have a pleasant journey.”',
+              'Introducing yourself to a new principal at 7:30 a.m.: “Good morning, Sir. I’m pleased to meet you.”',
+              'Meeting a stranger for the first time at 8:30 p.m.: “Good night, Madam. Nice to see you again.”'
+            ],
+            answer: 3,
+            explanation: '“Good night” is for parting, and “Nice to see you again” implies a prior meeting.'
+          },
+          {
+            category: 'Reading: Notice',
+            passageLabel: 'Read the notice (Questions 19–20)',
+            passage: P3_NOTICE_19_20,
+            question: 'Nadia, a 13-year-old junior member, borrowed two magazines and returned them five days late. How much must she pay?',
+            options: [
+              'Rp20,000, because all members pay Rp2,000 per magazine each day.',
+              'Rp10,000, because junior members pay half the adult rate per magazine per day.',
+              'Rp5,000, because junior members pay half the rate for the group as a whole.',
+              'Rp15,000, because junior members receive a 25% discount on overdue fines.'
+            ],
+            answer: 1,
+            explanation: 'Junior rate = Rp1,000/mag/day. 2 × 5 × Rp1,000 = Rp10,000.'
+          },
+          {
+            category: 'Reading: Notice (EXCEPT)',
+            passageLabel: 'Read the notice (Questions 19–20)',
+            passage: P3_NOTICE_19_20,
+            question: 'All of the following actions comply with the Taman Melati rules EXCEPT ...',
+            options: [
+              'An adult borrows four magazines on Friday at 4:00 p.m. for one week.',
+              'A 14-year-old returns two magazines on Saturday at 11:30 a.m.',
+              'A visitor reads a rare archival newspaper inside the glass-walled study room.',
+              'A member photocopies a rare archival newspaper after obtaining verbal consent.'
+            ],
+            answer: 3,
+            explanation: 'The rule requires written permission from the head librarian, not verbal consent.'
+          },
+          {
+            category: 'Vocabulary in Context',
+            question: '“Although the candidate promised to be candid during the interview, his evasive answers left the panel unconvinced.”\nWhat does “candid” mean?',
+            options: [
+              'reserved and careful not to reveal personal opinions',
+              'frank, truthful, and straightforward when speaking',
+              'nervous and hesitant due to lack of preparation',
+              'ambitious and eager to impress the interviewers'
+            ],
+            answer: 1,
+            explanation: 'Contrasted with “evasive,” “candid” means open, honest, and straightforward.'
+          },
+          {
+            category: 'Multi-Blank Dialogue',
+            question: 'Rina: “Could you tell _____ whether _____ seats near the window are _____ or already taken?”\nHost: “I’m afraid _____ are reserved for _____ guests who called earlier.”',
+            options: [
+              'me / these / ours / they / some',
+              'I / this / our / them / a',
+              'me / this / our / they / an',
+              'my / these / ours / their / some'
+            ],
+            answer: 0,
+            explanation: 'tell me (object), these seats (plural), ours (possessive pronoun), they (subject), some guests (plural).'
+          },
+          {
+            category: 'Critical Reasoning',
+            question: 'Every house on Jalan Anggrek has a blue roof. No house with a blue roof has a wooden fence. Pak Budi’s house has a wooden fence.\nWhich conclusion must be true?',
+            options: [
+              'Pak Budi’s house is located on Jalan Anggrek, but it lacks a roof.',
+              'Pak Budi’s house cannot be located on Jalan Anggrek.',
+              'Some houses on Jalan Anggrek may still have wooden fences.',
+              'Every house with a blue roof is located on Jalan Anggrek.'
+            ],
+            answer: 1,
+            explanation: 'Wooden fence → no blue roof → not on Jalan Anggrek.'
+          },
+          {
+            category: 'Possessive & Pronouns',
+            question: 'Which sentence correctly distinguishes between a possessive adjective, a possessive pronoun, and a contraction?',
+            options: [
+              'The cat licked it’s paws because its hungry after chasing its shadow.',
+              'The cat licked its paws because it’s hungry after chasing it’s shadow.',
+              'The cat licked its paws because it’s hungry after chasing its shadow.',
+              'The cat licked it’s paws because its hungry after chasing it’s shadow.'
+            ],
+            answer: 2,
+            explanation: '“its paws” and “its shadow” (possessive adjective); “it’s hungry” (contraction for “it is”).'
+          },
+          {
+            category: 'Dialogue Completion',
+            question: 'Teacher: “Would you mind lending _____ dictionary to your classmate? _____ forgot _____ at home.”\nStudent: “_____, Ma’am. Here it is.”',
+            options: [
+              'your / She / hers / Not at all',
+              'yours / Her / her / Yes, of course',
+              'your / She / her / Yes, I would',
+              'your / Her / hers / Not at all'
+            ],
+            answer: 0,
+            explanation: 'your dictionary, She (subject), hers (possessive pronoun), Not at all (polite agreement).'
+          }
+        ]
+      },
+      {
+        id: 'pkg4',
+        badge: 'Package 4',
+        title: 'Advanced HOTS & TOEFL-Style Challenge',
+        subtitle: '25 Questions • 30 Minutes',
+        description: 'Tricky phonetic & zero articles (an hour, an MP, a European, Mount Bromo, the Netherlands), plus 2 dense TOEFL-style passages on Bioluminescence & Urban Heat Islands.',
+        difficulty: 'Advanced TOEFL',
+        questions: [
+          {
+            category: 'TOEFL Reading: Main Idea',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P4_BIO_PASSAGE,
+            question: 'What is the primary purpose of the passage?',
+            options: [
+              'To prove that incandescent light bulbs are less dangerous than deep-sea organisms.',
+              'To explain how bioluminescence works chemically and how deep-sea creatures use it to survive.',
+              'To argue that sunlight can actually penetrate more than one thousand meters underwater.',
+              'To classify every marine species that relies on symbiotic bacteria for digestion.'
+            ],
+            answer: 1,
+            explanation: 'Paragraph 1 explains the chemistry and efficiency of bioluminescence; Paragraph 2 explains its survival functions.'
+          },
+          {
+            category: 'TOEFL Reading: Vocabulary',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P4_BIO_PASSAGE,
+            question: 'In paragraph 1, the word “penetrate” is closest in meaning to ...',
+            options: ['reflect off', 'pass through', 'evaporate from', 'freeze around'],
+            answer: 1,
+            explanation: 'Sunlight fails to “pass through” to depths below one thousand meters.'
+          },
+          {
+            category: 'TOEFL Reading: Rhetorical Purpose',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P4_BIO_PASSAGE,
+            question: 'Why does the author mention “incandescent bulbs” in paragraph 1?',
+            options: [
+              'To illustrate how remarkably efficient bioluminescence is at converting energy into light.',
+              'To suggest that deep-sea divers should replace flashlights with luciferin.',
+              'To prove that human inventions produce blue-green light more easily than animals.',
+              'To explain why the bathypelagic zone is noticeably warmer than surface water.'
+            ],
+            answer: 0,
+            explanation: 'Comparing it to bulbs that waste 90% as heat highlights the efficiency of cold biological light.'
+          },
+          {
+            category: 'TOEFL Reading: Reference',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P4_BIO_PASSAGE,
+            question: 'In paragraph 2, the phrase “their silhouettes” refers to the outlines of ...',
+            options: ['lurking predators', 'lanternfish', 'anglerfish bacteria', 'luminous clouds'],
+            answer: 1,
+            explanation: 'Lanternfish use counter-illumination to erase their own silhouettes from predators below.'
+          },
+          {
+            category: 'TOEFL Reading: EXCEPT',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P4_BIO_PASSAGE,
+            question: 'All of the following are stated as uses of bioluminescence EXCEPT ...',
+            options: [
+              'camouflaging a fish’s underside against faint light from above',
+              'attracting prey closer to an anglerfish using glowing bacteria',
+              'distracting predators with luminous clouds to enable escape',
+              'heating the surrounding seawater to ward off cold-water rivals'
+            ],
+            answer: 3,
+            explanation: 'Bioluminescence is “cold light” and is not used to heat seawater.'
+          },
+          {
+            category: 'TOEFL Reading: Detail',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P4_UHI_PASSAGE,
+            question: 'According to paragraph 1, cities stay warmer at night than rural areas mainly because ...',
+            options: [
+              'rural districts receive far less direct sunlight during the afternoon',
+              'paved surfaces reduce evapotranspiration and masonry slowly releases stored heat',
+              'trees in rural areas absorb heat and turn it into electricity at night',
+              'air conditioning units run exclusively in suburban neighbourhoods'
+            ],
+            answer: 1,
+            explanation: 'The passage names reduced evapotranspiration and high thermal inertia as the two primary mechanisms.'
+          },
+          {
+            category: 'TOEFL Reading: Vocabulary',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P4_UHI_PASSAGE,
+            question: 'In paragraph 2, the word “mitigate” is closest in meaning to ...',
+            options: ['accelerate', 'lessen', 'ignore', 'measure'],
+            answer: 1,
+            explanation: '“Mitigate” means to make less severe, painful, or extreme.'
+          },
+          {
+            category: 'TOEFL Reading: Inference',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P4_UHI_PASSAGE,
+            question: 'What can be inferred about passive cooling strategies from paragraph 2?',
+            options: [
+              'They completely replace the need for air conditioning in every tropical city.',
+              'They are significantly more expensive to operate than mechanical cooling.',
+              'They can reduce energy demand even if they do not remove all afternoon heat.',
+              'They only work in historic buildings made strictly of mud bricks.'
+            ],
+            answer: 2,
+            explanation: 'The text states they “rarely eliminate peak afternoon heat entirely” yet “substantially lower indoor thermal loads and diminish peak demand.”'
+          },
+          {
+            category: 'TOEFL Reading: Vocabulary',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P4_UHI_PASSAGE,
+            question: 'In paragraph 2, the word “they” in “that they substantially lower” refers to ...',
+            options: ['passive interventions', 'empirical studies', 'power grids', 'direct midday glares'],
+            answer: 0,
+            explanation: '“They” refers back to “these passive interventions.”'
+          },
+          {
+            category: 'Tricky Articles (Phonetic)',
+            question: 'Which sentence uses ALL articles correctly?',
+            options: [
+              'An honorable judge spent an hour questioning a MP about a FBI report.',
+              'An honorable judge spent an hour questioning an MP about an FBI report.',
+              'A honorable judge spent a hour questioning an MP about an FBI report.',
+              'An honorable judge spent a hour questioning a MP about an FBI report.'
+            ],
+            answer: 1,
+            explanation: 'an honorable (silent h), an hour (silent h), an MP (/em/), an FBI (/ef/).'
+          },
+          {
+            category: 'Tricky Articles (Phonetic)',
+            question: 'Choose the correct sequence:\n“During _____ university lecture, _____ European diplomat handed _____ one-way pass to _____ honest volunteer.”',
+            options: ['an / an / a / a', 'a / a / a / an', 'a / an / an / an', 'an / a / a / an'],
+            answer: 1,
+            explanation: 'a university (/j/), a European (/j/), a one-way (/w/), an honest (silent h).'
+          },
+          {
+            category: 'Zero Article',
+            question: 'In which sentence are BOTH blanks correctly left EMPTY (zero article)?',
+            options: [
+              '_____ Mount Semeru is taller than any peak in _____ Netherlands.',
+              'She went to _____ bed after studying _____ French for two hours.',
+              'He sailed across _____ Pacific Ocean toward _____ United Kingdom.',
+              'They ate _____ dinner beside _____ Eiffel Tower last Friday.'
+            ],
+            answer: 1,
+            explanation: 'Idiomatic “go to bed” and language names (“French”) both take zero article.'
+          },
+          {
+            category: 'Tricky Articles (Geography)',
+            question: 'Which sentence contains an article ERROR?',
+            options: [
+              'We crossed the Atlantic Ocean before visiting the Philippines.',
+              'Many tourists photograph Mount Fuji from the shores of Lake Kawaguchi.',
+              'The diplomat flew from the United States to the Indonesia last week.',
+              'The Nile River flows northward through Egypt toward the Mediterranean Sea.'
+            ],
+            answer: 2,
+            explanation: 'Indonesia is a singular country name and takes zero article (not “the Indonesia”).'
+          },
+          {
+            category: 'Subject-Verb Agreement',
+            question: '“The number of applicants _____ risen sharply, yet a number of them _____ the required certificate.”',
+            options: ['have / lacks', 'has / lack', 'has / lacks', 'have / lack'],
+            answer: 1,
+            explanation: '“The number of” is singular (→ has); “a number of” is plural (→ lack).'
+          },
+          {
+            category: 'Subject-Verb Agreement',
+            question: 'Which sentence is grammatically CORRECT?',
+            options: [
+              'The professor, as well as her graduate assistants, are attending the conference.',
+              'Neither the manager nor the clerks remembers where the invoice was filed.',
+              'Either the coaches or the captain is responsible for locking the gymnasium.',
+              'Every athlete and every referee have signed the updated safety charter.'
+            ],
+            answer: 2,
+            explanation: 'With “either...or,” the verb agrees with the nearer subject (“captain” → “is”).'
+          },
+          {
+            category: 'Pronoun Case',
+            question: '“Between you and _____, the committee awarded the grant to _____ and _____ rather than to _____.”',
+            options: ['I / him / her / us', 'me / him / her / us', 'me / he / she / we', 'I / he / she / us'],
+            answer: 1,
+            explanation: 'All four blanks are objects of prepositions (“between,” “to”), requiring object pronouns: me, him, her, us.'
+          },
+          {
+            category: 'Possessive ’s',
+            question: 'Which sentence correctly shows that TWO writers collaborated on ONE novel?',
+            options: [
+              'Nadia’s and Farrell’s novel won the national prize last year.',
+              'Nadia and Farrell’s novel won the national prize last year.',
+              'Nadia and Farrell novel’s won the national prize last year.',
+              'Nadia’s and Farrell novel won the national prize last year.'
+            ],
+            answer: 1,
+            explanation: 'Joint authorship takes ’s only on the second name.'
+          },
+          {
+            category: 'Error Recognition',
+            question: '“Hardly anyone in the laboratory realize that it’s temperature sensor needs recalibration before the next trial.”\nWhich words are incorrect?',
+            options: [
+              '“realize” and “it’s”',
+              '“Hardly” and “needs”',
+              '“anyone” and “sensor”',
+              '“laboratory” and “before”'
+            ],
+            answer: 0,
+            explanation: '“Hardly anyone” is singular (→ realizes), and possessive “its” takes no apostrophe.'
+          },
+          {
+            category: 'Multi-Blank Dialogue',
+            question: 'Clerk: “Are _____ parcels on the counter _____?”\nVisitor: “No, _____ belongs to my colleague; _____ left _____ here after _____ hour-long briefing.”',
+            options: [
+              'these / yours / they / she / it / an',
+              'those / yours / mine / she / them / an',
+              'these / your / it / her / them / a',
+              'those / your’s / it / she / them / a'
+            ],
+            answer: 1,
+            explanation: '“those parcels” (plural), “yours” (possessive pronoun), “she” (subject), “them” (plural object), “an hour-long” (silent h).'
+          },
+          {
+            category: 'Sentence Arrangement',
+            question: 'Arrange into a coherent academic paragraph:\n(1) Consequently, coastal cities must invest in both natural mangroves and engineered barriers.\n(2) Rising sea levels pose an unprecedented threat to low-lying urban deltas.\n(3) Mangroves dampen wave energy naturally while stabilizing vulnerable shorelines.\n(4) However, ecological restoration alone cannot hold back extreme storm surges everywhere.\n(5) Combining green infrastructure with seawalls offers the most resilient defense.',
+            options: ['2 - 3 - 4 - 1 - 5', '2 - 4 - 3 - 1 - 5', '3 - 2 - 4 - 5 - 1', '2 - 3 - 1 - 4 - 5'],
+            answer: 0,
+            explanation: '(2) problem → (3) mangrove benefit → (4) limitation → (1) conclusion → (5) synthesis.'
+          },
+          {
+            category: 'Vocabulary in Context',
+            question: '“Though the witness’s initial testimony sounded plausible, cross-examination quickly exposed several glaring contradictions.”\n“Plausible” is closest in meaning to ...',
+            options: ['believable', 'hostile', 'irrelevant', 'ancient'],
+            answer: 0,
+            explanation: '“Plausible” means seeming reasonable or probable on the surface.'
+          },
+          {
+            category: 'Vocabulary (EXCEPT)',
+            question: 'All of the following adjectives describe something that lasts only a very short time EXCEPT ...',
+            options: ['ephemeral', 'fleeting', 'perpetual', 'transient'],
+            answer: 2,
+            explanation: '“Perpetual” means never-ending or permanent, the opposite of the other three.'
+          },
+          {
+            category: 'Logic & Assumption',
+            question: '“Because enrollment in coding clubs doubled this semester, every student at the school must now be interested in software engineering.”\nWhat is the flaw in this argument?',
+            options: [
+              'It ignores the possibility that a small group of students joined multiple clubs.',
+              'It overgeneralizes a trend among club members to the entire student body.',
+              'It assumes that coding clubs meet more frequently than sports clubs.',
+              'It fails to mention what software language the students are learning.'
+            ],
+            answer: 1,
+            explanation: 'Doubling enrollment does not prove that *every* student in the school shares that interest.'
+          },
+          {
+            category: 'Functional Expressions',
+            question: 'Which response is MOST diplomatic when declining an invitation to a formal symposium?',
+            options: [
+              'I can’t come because I have better things to do that day.',
+              'Thank you for the invitation; regrettably, a prior commitment prevents me from attending.',
+              'No, thank you. Symposiums are usually too long and boring for me.',
+              'I’d rather stay home, so please ask somebody else instead.'
+            ],
+            answer: 1,
+            explanation: 'Polite gratitude + “regrettably, a prior commitment...” is standard formal etiquette.'
+          },
+          {
+            category: 'Possessive & Pronouns',
+            question: 'Choose the sentence that is COMPLETELY correct:',
+            options: [
+              'If a student loses their ID card, he should report it to it’s issuing office.',
+              'Whose notes are these? They aren’t ours, and they certainly aren’t their’s.',
+              'My sister-in-law’s laptop is lighter than yours, even though hers has a larger screen.',
+              'Between he and I, neither of the two proposals seem financially realistic.'
+            ],
+            answer: 2,
+            explanation: '“sister-in-law’s,” “yours,” and “hers” are all correctly formed with no apostrophe errors.'
+          }
+        ]
+      },
+      {
+        id: 'pkg5',
+        badge: 'Package 5',
+        title: 'Olympiad Grandmaster & TOEFL Mastery',
+        subtitle: '25 Questions • 30 Minutes',
+        description: 'Master-level TOEFL passages on Tidal Bore Phenomena & Polynesian Wayfinding, tricky articles (an X-ray, a ewe, a unanimous, the Hague, the Alps), and HOTS grammar.',
+        difficulty: 'Grandmaster',
+        questions: [
+          {
+            category: 'TOEFL Reading: Main Idea',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P5_TIDAL_PASSAGE,
+            question: 'What is the main subject of the passage?',
+            options: [
+              'Why local winds create stronger ocean swells in China than in Indonesia',
+              'How tidal bores form, why they are rare, and what impacts and risks they carry',
+              'How lunar eclipses prevent boats from entering river estuaries safely',
+              'Why surfing has become the primary industry along the Severn River'
+            ],
+            answer: 1,
+            explanation: 'Paragraph 1 covers formation and rarity; Paragraph 2 covers lunar predictability, ecological effects, and hazards.'
+          },
+          {
+            category: 'TOEFL Reading: Detail',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P5_TIDAL_PASSAGE,
+            question: 'According to paragraph 1, why are tidal bores exceptionally rare?',
+            options: [
+              'Few estuaries have both a large tidal range and a narrowing, gently sloping riverbed.',
+              'Most rivers are too deep to allow any saltwater to enter from the sea.',
+              'Lunar gravity affects only the Pacific and Indian Oceans directly.',
+              'Heavy boat traffic breaks apart incoming waves before they reach shore.'
+            ],
+            answer: 0,
+            explanation: 'Both a large tidal range and a gently sloping, funnel-shaped riverbed are required.'
+          },
+          {
+            category: 'TOEFL Reading: Vocabulary',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P5_TIDAL_PASSAGE,
+            question: 'In paragraph 2, the word “hazardous” is closest in meaning to ...',
+            options: ['predictable', 'dangerous', 'profitable', 'peaceful'],
+            answer: 1,
+            explanation: '“Hazardous” means risky or dangerous.'
+          },
+          {
+            category: 'TOEFL Reading: Inference',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P5_TIDAL_PASSAGE,
+            question: 'What can be inferred about the Kampar River from the passage?',
+            options: [
+              'It has a funnel-shaped estuary capable of producing a tidal bore.',
+              'It is the only river in Asia where boats are completely banned.',
+              'Its incoming waves are caused entirely by local monsoon winds.',
+              'It never mixes freshwater with nutrient-rich saltwater.'
+            ],
+            answer: 0,
+            explanation: 'Because the Kampar is cited as a celebrated tidal bore example, it meets the estuary criteria.'
+          },
+          {
+            category: 'TOEFL Reading: EXCEPT',
+            passageLabel: 'Academic Passage 1 (Questions 1–5)',
+            passage: P5_TIDAL_PASSAGE,
+            question: 'All of the following are mentioned about tidal bores EXCEPT ...',
+            options: [
+              'their arrival can be predicted accurately from lunar cycles',
+              'they mix saltwater with freshwater habitats as they move inland',
+              'they frequently overturn large ocean-going cargo ships',
+              'they reshape sediment along the banks of the river'
+            ],
+            answer: 2,
+            explanation: 'The passage specifies they frequently overturn “small craft,” not large cargo ships.'
+          },
+          {
+            category: 'TOEFL Reading: Vocabulary',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P5_WAYFINDING_PASSAGE,
+            question: 'In paragraph 1, the word “traversed” is closest in meaning to ...',
+            options: ['abandoned', 'crossed', 'mapped', 'avoided'],
+            answer: 1,
+            explanation: '“Traversed” means traveled across or through.'
+          },
+          {
+            category: 'TOEFL Reading: Detail',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P5_WAYFINDING_PASSAGE,
+            question: 'What did Polynesian navigators rely on when clouds hid the stars?',
+            options: [
+              'written nautical charts kept beneath the deck',
+              'early magnetic compasses traded from Europe',
+              'interference patterns of ocean swells deflected by islands',
+              'underwater echoes reflected by coral reefs'
+            ],
+            answer: 2,
+            explanation: 'Paragraph 1 states they read rhythmic interference patterns of ocean swells deflected by unseen islands.'
+          },
+          {
+            category: 'TOEFL Reading: Definition',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P5_WAYFINDING_PASSAGE,
+            question: 'According to paragraph 2, “dead reckoning” involves ...',
+            options: [
+              'waiting for visible landmarks before moving forward',
+              'estimating position by combining direction, speed, and elapsed time',
+              'following whales and dolphins toward shallow coastal waters',
+              'steering strictly toward the brightest star above the bow'
+            ],
+            answer: 1,
+            explanation: 'Dead reckoning integrates direction, speed, and elapsed time.'
+          },
+          {
+            category: 'TOEFL Reading: Attitude',
+            passageLabel: 'Academic Passage 2 (Questions 6–9)',
+            passage: P5_WAYFINDING_PASSAGE,
+            question: 'The author’s attitude toward traditional Polynesian wayfinding is best described as ...',
+            options: ['skeptical', 'admiring', 'indifferent', 'critical'],
+            answer: 1,
+            explanation: 'Phrases like “astonishing precision” and “extraordinarily sophisticated, empirically tested science” show admiration.'
+          },
+          {
+            category: 'Tricky Articles (Phonetic)',
+            question: 'Which sentence uses EVERY article correctly?',
+            options: [
+              'After an X-ray showed a fracture, the panel reached a unanimous verdict.',
+              'After a X-ray showed an fracture, the panel reached an unanimous verdict.',
+              'After an X-ray showed a fracture, the panel reached an unanimous verdict.',
+              'After a X-ray showed a fracture, the panel reached a unanimous verdict.'
+            ],
+            answer: 0,
+            explanation: 'an X-ray (/eks/), a fracture (/f/), a unanimous (/j/).'
+          },
+          {
+            category: 'Tricky Articles (Phonetic)',
+            question: 'Choose the correct option:\n“In the pasture stood _____ ewe beside _____ heir who had walked for _____ hour.”',
+            options: ['an / a / an', 'a / an / an', 'a / a / a', 'an / an / a'],
+            answer: 1,
+            explanation: 'a ewe (/juː/), an heir (silent h), an hour (silent h).'
+          },
+          {
+            category: 'Articles (Proper Nouns)',
+            question: 'Which sentence uses geographical articles CORRECTLY?',
+            options: [
+              'Delegates travelled from Hague to Alps to sign the new climate treaty.',
+              'Delegates travelled from the Hague to the Alps to sign the new climate treaty.',
+              'Delegates travelled from a Hague to an Alps to sign the new climate treaty.',
+              'Delegates travelled from the Hague to Alps to sign the new climate treaty.'
+            ],
+            answer: 1,
+            explanation: 'Fixed city exception “The Hague” and mountain range “the Alps” both require “the.”'
+          },
+          {
+            category: 'Zero Article',
+            question: 'In which sentence should the blank remain EMPTY (no article)?',
+            options: [
+              'She plays _____ violin in the regional youth orchestra.',
+              'He attends _____ school on foot every weekday morning.',
+              'Please hand me _____ salt shaker near your elbow.',
+              'They visited _____ Louvre during their stay in Paris.'
+            ],
+            answer: 1,
+            explanation: '“Attend school” (as a student for its primary purpose) takes zero article.'
+          },
+          {
+            category: 'Subject-Verb Agreement',
+            question: '“Neither the committee’s chairperson nor its members _____ willing to postpone the ballot, because everyone _____ prepared.”',
+            options: ['is / are', 'are / is', 'is / is', 'are / are'],
+            answer: 1,
+            explanation: 'Nearer subject “members” is plural (→ are); “everyone” is singular (→ is).'
+          },
+          {
+            category: 'Possessive ’s',
+            question: 'Which sentence is grammatically accurate?',
+            options: [
+              'Two hour’s delay prevented the guests from reaching the hall on time.',
+              'Two hours’ delay prevented the guests from reaching the hall on time.',
+              'Two hours delay’s prevented the guests from reaching the hall on time.',
+              'Two hour delay’s prevented the guests from reaching the hall on time.'
+            ],
+            answer: 1,
+            explanation: 'Plural possessive time expressions take the apostrophe after the s: “Two hours’ delay.”'
+          },
+          {
+            category: 'Pronoun Case',
+            question: '“It was _____ who drafted the proposal, though the credit went mainly to _____ and _____.”',
+            options: ['she / him / me', 'her / he / I', 'she / he / I', 'her / him / me'],
+            answer: 0,
+            explanation: 'Formal predicate nominative after “It was” uses “she”; objects after “to” use “him and me.”'
+          },
+          {
+            category: 'Error Recognition',
+            question: 'Identify the sentence that contains NO grammatical error.',
+            options: [
+              'Each of the finalists have submitted their essay before the deadline.',
+              'Not only the students but also the coach were exhausted after the match.',
+              'The criteria for selecting the scholarship winners are published online.',
+              'A pair of vintage spectacles were lying beside the brass candlestick.'
+            ],
+            answer: 2,
+            explanation: '“Criteria” is the plural of “criterion,” so “are published” is correct.'
+          },
+          {
+            category: 'Multi-Blank Dialogue',
+            question: 'Librarian: “Are _____ journals on the trolley _____?”\nResearcher: “Yes, they’re _____. Could you check whether _____ author left _____ addendum inside?”',
+            options: [
+              'those / yours / mine / the / an',
+              'this / your / my / a / a',
+              'these / your’s / mine / the / a',
+              'those / yours / me / an / an'
+            ],
+            answer: 0,
+            explanation: 'those journals, yours, mine, the author (specific), an addendum (vowel sound /ə/).'
+          },
+          {
+            category: 'Sentence Arrangement',
+            question: 'Arrange into a logical paragraph:\n(1) Today, however, solar microgrids bring reliable lighting to remote clinics and classrooms.\n(2) For decades, mountainous villages remained disconnected from the national power grid.\n(3) Extending high-voltage cables across steep valleys proved prohibitively expensive.\n(4) Students can now study after dusk, and vaccines remain safely refrigerated.',
+            options: ['2 - 3 - 1 - 4', '3 - 2 - 1 - 4', '2 - 1 - 3 - 4', '1 - 2 - 3 - 4'],
+            answer: 0,
+            explanation: '(2) problem → (3) reason → (1) modern solution → (4) positive outcomes.'
+          },
+          {
+            category: 'Vocabulary in Context',
+            question: '“The arbitrator’s impartial ruling earned respect from both disputing sides.”\n“Impartial” is closest in meaning to ...',
+            options: ['biased', 'neutral', 'hasty', 'secretive'],
+            answer: 1,
+            explanation: '“Impartial” means fair, objective, and neutral.'
+          },
+          {
+            category: 'Vocabulary (EXCEPT)',
+            question: 'All of the following words can describe someone who is extremely careful with details EXCEPT ...',
+            options: ['meticulous', 'scrupulous', 'negligent', 'fastidious'],
+            answer: 2,
+            explanation: '“Negligent” means careless, the opposite of meticulous, scrupulous, and fastidious.'
+          },
+          {
+            category: 'Critical Logic',
+            question: 'All certified divers carry a depth gauge. No one carrying a depth gauge ignores decompression stops. Rudi ignored a decompression stop.\nWhich conclusion MUST be true?',
+            options: [
+              'Rudi is a certified diver who forgot his equipment.',
+              'Rudi is not a certified diver.',
+              'Some certified divers ignore decompression stops.',
+              'Everyone who ignores decompression stops owns a gauge.'
+            ],
+            answer: 1,
+            explanation: 'Ignored stop → not carrying gauge → not a certified diver.'
+          },
+          {
+            category: 'Family Logic',
+            question: 'Rama says: “Sinta is my father’s mother’s only daughter’s daughter.” Assuming Rama’s father has only one sister, how are Rama and Sinta related?',
+            options: [
+              'Sinta is Rama’s aunt.',
+              'Sinta is Rama’s cousin.',
+              'Sinta is Rama’s niece.',
+              'Sinta is Rama’s sister.'
+            ],
+            answer: 1,
+            explanation: 'Father’s mother’s only daughter = Rama’s aunt. Her daughter Sinta = Rama’s cousin.'
+          },
+          {
+            category: 'Functional Expressions',
+            question: 'Which statement best responds to: “Would you mind if I opened the balcony door briefly?”',
+            options: [
+              'Yes, I’d love it if you opened it right now.',
+              'Not at all—please go right ahead.',
+              'No, I would mind very much, so please open it.',
+              'Yes, of course you may—please close it.'
+            ],
+            answer: 1,
+            explanation: '“Not at all—please go right ahead” politely grants permission for “Would you mind if I...?”'
+          },
+          {
+            category: 'Grandmaster Grammar',
+            question: 'Select the sentence that is COMPLETELY free of errors in articles, pronouns, and agreement:',
+            options: [
+              'An honorary doctorate was awarded to her after she wrote an unique thesis on the Andes.',
+              'A honorary doctorate was awarded to she after she wrote a unique thesis on the Andes.',
+              'An honorary doctorate was awarded to her after she wrote a unique thesis on the Andes.',
+              'An honorary doctorate was awarded to her after she wrote a unique thesis on Andes.'
+            ],
+            answer: 2,
+            explanation: 'An honorary (silent h), to her (object pronoun), a unique (/j/), the Andes (mountain range).'
+          }
+        ]
+      }
+    ];
+
+    // ---------- STATE ----------
+    const state = {
+      studentName: '',
+      studentClass: '',
+      currentPackage: null,
+      currentIndex: 0,
+      answers: [],
+      flagged: [],
+      secondsLeft: 1800,
+      timerInterval: null,
+      timeUsedSeconds: 0,
+      reviewFilter: 'all',
+      modalAction: null,
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // ---------- DOM REFS ----------
+    const homeScreen = document.getElementById('home-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+    const studentNameInput = document.getElementById('student-name-input');
+    const studentClassInput = document.getElementById('student-class-input');
+    const packageGrid = document.getElementById('package-grid');
+
+    const quizPackageTitle = document.getElementById('quiz-package-title');
+    const quizProgressText = document.getElementById('quiz-progress-text');
+    const quizProgressBar = document.getElementById('quiz-progress-bar');
+    const timerBox = document.getElementById('timer-box');
+    const timerDisplay = document.getElementById('timer-display');
+
+    const qNumberBadge = document.getElementById('q-number-badge');
+    const qCategoryBadge = document.getElementById('q-category-badge');
+    const btnFlagQuestion = document.getElementById('btn-flag-question');
+    const flagText = document.getElementById('flag-text');
+    const flagIcon = document.getElementById('flag-icon');
+
+    const passageBox = document.getElementById('passage-box');
+    const passageLabel = document.getElementById('passage-label');
+    const passageContent = document.getElementById('passage-content');
+    const questionText = document.getElementById('question-text');
+    const optionsList = document.getElementById('options-list');
+
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSubmitQuiz = document.getElementById('btn-submit-quiz');
+    const btnSidebarSubmit = document.getElementById('btn-sidebar-submit');
+    const btnExitQuiz = document.getElementById('btn-exit-quiz');
+
+    const desktopNavGrid = document.getElementById('desktop-nav-grid');
+    const mobileNavGrid = document.getElementById('mobile-nav-grid');
+    const navAnsweredCount = document.getElementById('nav-answered-count');
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const btnToggleDrawer = document.getElementById('btn-toggle-drawer');
+    const btnCloseDrawer = document.getElementById('btn-close-drawer');
+    const mobileDrawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+    const confirmModal = document.getElementById('confirm-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    const modalStats = document.getElementById('modal-stats');
+    const modalStatAnswered = document.getElementById('modal-stat-answered');
+    const modalStatUnanswered = document.getElementById('modal-stat-unanswered');
+    const modalStatFlagged = document.getElementById('modal-stat-flagged');
+    const modalCancel = document.getElementById('modal-cancel');
+    const modalConfirm = document.getElementById('modal-confirm');
+
+    // ---------- RENDER PACKAGES ----------
+    function renderPackages() {
+      packageGrid.innerHTML = PACKAGES.map((pkg, idx) => {
+        const badgeStyle = idx >= 3
+          ? 'bg-sky-600 text-white'
+          : 'bg-baby-100 text-baby-800 border border-baby-200';
+        return `
+          <div class="bg-white rounded-2xl border border-baby-200 hover:border-baby-400 shadow-sm hover:shadow-md transition p-6 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${badgeStyle}">
+                ${pkg.badge}
+              </span>
+              <span class="text-xs font-semibold text-baby-700">${pkg.difficulty}</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 leading-snug">${pkg.title}</h3>
+            <p class="text-xs font-semibold text-slate-500 mt-1">${pkg.subtitle}</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed flex-1">${pkg.description}</p>
+            <button
+              onclick="startPackage('${pkg.id}')"
+              class="mt-6 w-full py-3 rounded-xl bg-baby-600 hover:bg-baby-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2"
+            >
+              Start ${pkg.badge}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // ---------- START QUIZ ----------
+    window.startPackage = function (pkgId) {
+      const pkg = PACKAGES.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      state.studentName = studentNameInput.value.trim() || 'Student Participant';
+      state.studentClass = studentClassInput.value.trim();
+      state.currentPackage = pkg;
+      state.currentIndex = 0;
+      state.answers = new Array(pkg.questions.length).fill(null);
+      state.flagged = new Array(pkg.questions.length).fill(false);
+      state.secondsLeft = 30 * 60;
+      state.timeUsedSeconds = 0;
+
+      quizPackageTitle.textContent = `${pkg.badge}: ${pkg.title}`;
+      homeScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      startTimer();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        state.secondsLeft--;
+        state.timeUsedSeconds++;
+        updateTimerUI();
+        if (state.secondsLeft <= 0) {
+          stopTimer();
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(Math.max(0, state.secondsLeft));
+      timerBox.classList.remove('bg-baby-700', 'bg-amber-500', 'bg-rose-600', 'timer-urgent');
+      if (state.secondsLeft <= 60) {
+        timerBox.classList.add('bg-rose-600', 'timer-urgent');
+      } else if (state.secondsLeft <= 300) {
+        timerBox.classList.add('bg-amber-500');
+      } else {
+        timerBox.classList.add('bg-baby-700');
+      }
+    }
+
+    // ---------- RENDER QUESTION ----------
+    function renderQuestion() {
+      const pkg = state.currentPackage;
+      const idx = state.currentIndex;
+      const q = pkg.questions[idx];
+      const total = pkg.questions.length;
+
+      quizProgressText.textContent = `Question ${idx + 1} of ${total}`;
+      quizProgressBar.style.width = `${((idx + 1) / total) * 100}%`;
+      qNumberBadge.textContent = `QUESTION ${idx + 1}`;
+      qCategoryBadge.textContent = q.category;
+
+      if (state.flagged[idx]) {
+        btnFlagQuestion.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 text-amber-700 text-xs font-semibold transition';
+        flagText.textContent = 'Flagged (F)';
+        flagIcon.setAttribute('fill', 'currentColor');
+      } else {
+        btnFlagQuestion.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 text-xs font-semibold transition';
+        flagText.textContent = 'Flag for Review (F)';
+        flagIcon.setAttribute('fill', 'none');
+      }
+
+      if (q.passage) {
+        passageBox.classList.remove('hidden');
+        passageLabel.textContent = q.passageLabel || 'Reading Passage';
+        passageContent.textContent = q.passage;
+      } else {
+        passageBox.classList.add('hidden');
+      }
+
+      questionText.textContent = q.question;
+
+      const selected = state.answers[idx];
+      optionsList.innerHTML = q.options.map((opt, i) => {
+        const isSelected = selected === i;
+        const cardStyle = isSelected
+          ? 'border-baby-600 bg-baby-100/70 ring-2 ring-baby-300/60'
+          : 'border-slate-200 bg-white hover:border-baby-300 hover:bg-baby-50';
+        const badgeStyle = isSelected
+          ? 'bg-baby-600 text-white border-baby-600'
+          : 'bg-baby-50 text-baby-800 border-baby-200';
+        return `
+          <button
+            onclick="selectOption(${i})"
+            class="w-full text-left flex items-start gap-3.5 p-4 rounded-xl border ${cardStyle} transition"
+          >
+            <span class="w-8 h-8 rounded-lg border ${badgeStyle} flex items-center justify-center font-display font-bold text-sm shrink-0 transition">
+              ${LETTERS[i]}
+            </span>
+            <span class="text-slate-800 text-sm sm:text-[15px] leading-relaxed pt-0.5 flex-1">
+              ${opt}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      btnPrev.disabled = idx === 0;
+      btnNext.classList.toggle('hidden', idx === total - 1);
+      renderNavigators();
+    }
+
+    window.selectOption = function (optionIndex) {
+      state.answers[state.currentIndex] = optionIndex;
+      renderQuestion();
+    };
+
+    window.goToQuestion = function (index) {
+      state.currentIndex = index;
+      mobileDrawer.classList.add('hidden');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function renderNavigators() {
+      const total = state.currentPackage.questions.length;
+      const answeredCount = state.answers.filter((a) => a !== null).length;
+      navAnsweredCount.textContent = `${answeredCount}/${total}`;
+
+      const buildGrid = () =>
+        state.currentPackage.questions.map((_, i) => {
+          const isCurrent = i === state.currentIndex;
+          const isFlagged = state.flagged[i];
+          const isAnswered = state.answers[i] !== null;
+
+          let cls = 'bg-slate-100 border border-slate-200 text-slate-700 hover:bg-baby-100';
+          if (isCurrent) cls = 'bg-baby-600 text-white ring-2 ring-baby-300 border border-baby-600';
+          else if (isFlagged) cls = 'bg-amber-400 text-slate-900 border border-amber-500';
+          else if (isAnswered) cls = 'bg-emerald-500 text-white border border-emerald-600';
+
+          return `
+            <button onclick="goToQuestion(${i})" class="h-10 rounded-xl font-display font-bold text-xs transition ${cls}">
+              ${i + 1}
+            </button>
+          `;
+        }).join('');
+
+      desktopNavGrid.innerHTML = buildGrid();
+      mobileNavGrid.innerHTML = buildGrid();
+    }
+
+    // ---------- CONTROLS & SHORTCUTS ----------
+    btnFlagQuestion.addEventListener('click', () => {
+      state.flagged[state.currentIndex] = !state.flagged[state.currentIndex];
+      renderQuestion();
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (state.currentIndex < state.currentPackage.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    btnToggleDrawer.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+    btnCloseDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    mobileDrawerBackdrop.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+
+    function openSubmitModal() {
+      const answered = state.answers.filter((a) => a !== null).length;
+      const unanswered = state.currentPackage.questions.length - answered;
+      const flagged = state.flagged.filter(Boolean).length;
+
+      modalTitle.textContent = 'Submit Quiz?';
+      modalMessage.textContent =
+        unanswered > 0
+          ? `You still have ${unanswered} unanswered question(s). Are you sure you want to finish now?`
+          : 'All questions answered! Ready to view your score and full explanations?';
+      modalStats.classList.remove('hidden');
+      modalStatAnswered.textContent = answered;
+      modalStatUnanswered.textContent = unanswered;
+      modalStatFlagged.textContent = flagged;
+      modalConfirm.textContent = 'Submit Now';
+      modalConfirm.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm font-semibold transition';
+      state.modalAction = 'submit';
+      confirmModal.classList.remove('hidden');
+    }
+
+    function openExitModal() {
+      modalTitle.textContent = 'Leave Quiz?';
+      modalMessage.textContent = 'Your current progress and timer for this attempt will be lost.';
+      modalStats.classList.add('hidden');
+      modalConfirm.textContent = 'Leave Quiz';
+      modalConfirm.className = 'px-5 py-2.5 rounded-xl bg-rose-600 text-white hover:bg-rose-700 text-sm font-semibold transition';
+      state.modalAction = 'exit';
+      confirmModal.classList.remove('hidden');
+    }
+
+    btnSubmitQuiz.addEventListener('click', openSubmitModal);
+    btnSidebarSubmit.addEventListener('click', openSubmitModal);
+    btnExitQuiz.addEventListener('click', openExitModal);
+    modalCancel.addEventListener('click', () => confirmModal.classList.add('hidden'));
+    modalConfirm.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      if (state.modalAction === 'submit') finishQuiz();
+      else if (state.modalAction === 'exit') {
+        stopTimer();
+        quizScreen.classList.add('hidden');
+        homeScreen.classList.remove('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (quizScreen.classList.contains('hidden') || !confirmModal.classList.contains('hidden')) return;
+      const key = e.key.toLowerCase();
+      if (key === 'a') selectOption(0);
+      else if (key === 'b') selectOption(1);
+      else if (key === 'c') selectOption(2);
+      else if (key === 'd') selectOption(3);
+      else if (key === 'f') {
+        state.flagged[state.currentIndex] = !state.flagged[state.currentIndex];
+        renderQuestion();
+      } else if (e.key === 'ArrowRight' && state.currentIndex < state.currentPackage.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else if (e.key === 'ArrowLeft' && state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // ---------- RESULTS & PRINTABLE REVIEW ----------
+    function finishQuiz() {
+      stopTimer();
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const pkg = state.currentPackage;
+      const total = pkg.questions.length;
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+
+      pkg.questions.forEach((q, i) => {
+        if (state.answers[i] === null) unanswered++;
+        else if (state.answers[i] === q.answer) correct++;
+        else incorrect++;
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      let rank = 'Participant';
+      if (pct >= 85) rank = 'Gold Medalist';
+      else if (pct >= 70) rank = 'Silver Medalist';
+      else if (pct >= 55) rank = 'Bronze Medalist';
+
+      const classSuffix = state.studentClass ? ` (${state.studentClass})` : '';
+      const nowStr = new Date().toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      document.getElementById('result-badge').textContent = rank;
+      document.getElementById('result-subtitle').textContent = `${state.studentName}${classSuffix} • ${pkg.badge}: ${pkg.title}`;
+      document.getElementById('result-date').textContent = `Date: ${nowStr}`;
+      document.getElementById('res-score').textContent = `${correct}/${total}`;
+      document.getElementById('res-percent').textContent = `${pct}%`;
+      document.getElementById('res-time').textContent = formatTime(state.timeUsedSeconds);
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-incorrect').textContent = incorrect;
+      document.getElementById('res-unanswered').textContent = unanswered;
+
+      state.reviewFilter = 'all';
+      updateFilterButtons();
+      renderReviewList();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.className = btn.dataset.filter === state.reviewFilter
+          ? 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-baby-700 text-white transition'
+          : 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-baby-200 text-slate-600 hover:bg-baby-50 transition';
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.filter;
+        updateFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    function renderReviewList() {
+      const list = document.getElementById('review-list');
+      const items = state.currentPackage.questions
+        .map((q, i) => ({ q, i, userAns: state.answers[i], isFlagged: state.flagged[i] }))
+        .filter(({ q, userAns, isFlagged }) => {
+          if (state.reviewFilter === 'correct') return userAns === q.answer;
+          if (state.reviewFilter === 'incorrect') return userAns !== null && userAns !== q.answer;
+          if (state.reviewFilter === 'flagged') return isFlagged;
+          return true;
+        });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-baby-200 p-8 text-center text-slate-500 text-sm">No questions match this filter.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(({ q, i, userAns, isFlagged }) => {
+        const isCorrect = userAns === q.answer;
+        const isUnanswered = userAns === null;
+        const statusBadge = isUnanswered
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Unanswered</span>'
+          : isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Correct</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Incorrect</span>';
+
+        return `
+          <div class="review-card bg-white rounded-2xl border border-baby-200 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-baby-900 text-sm">Question ${i + 1}</span>
+                <span class="text-xs text-slate-500">&bull; ${q.category}</span>
+                ${isFlagged ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold">Flagged</span>' : ''}
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="text-slate-900 font-medium text-sm sm:text-base whitespace-pre-line mb-4">${q.question}</p>
+            <div class="space-y-1.5 mb-4">
+              <div class="flex items-start gap-2 text-sm">
+                <span class="font-semibold text-slate-500 shrink-0 w-24">Your answer:</span>
+                <span class="${isUnanswered ? 'text-slate-400 italic' : isCorrect ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">
+                  ${isUnanswered ? 'Not answered' : `${LETTERS[userAns]}. ${q.options[userAns]}`}
+                </span>
+              </div>
+              <div class="flex items-start gap-2 text-sm">
+                <span class="font-semibold text-slate-500 shrink-0 w-24">Correct:</span>
+                <span class="text-emerald-700 font-semibold">${LETTERS[q.answer]}. ${q.options[q.answer]}</span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-baby-50 border border-baby-200 p-3.5 text-xs sm:text-sm text-baby-900 leading-relaxed">
+              <span class="font-bold text-baby-700">Explanation:</span> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Print button always ensures ALL 25 questions are shown in the printed report
+    document.getElementById('btn-print').addEventListener('click', () => {
+      const previousFilter = state.reviewFilter;
+      if (state.reviewFilter !== 'all') {
+        state.reviewFilter = 'all';
+        updateFilterButtons();
+        renderReviewList();
+      }
+      window.print();
+      if (previousFilter !== 'all') {
+        state.reviewFilter = previousFilter;
+        updateFilterButtons();
+        renderReviewList();
+      }
+    });
+
+    document.getElementById('btn-retake').addEventListener('click', () => startPackage(state.currentPackage.id));
+    document.getElementById('btn-home').addEventListener('click', () => {
+      resultsScreen.classList.add('hidden');
+      homeScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Boot
+    renderPackages();
+  </script>
+</body>
+</html>
